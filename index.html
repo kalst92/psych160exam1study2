@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Psychology – Comprehensive Study Guide</title>
+<style>
+  :root {
+    --primary: #2c3e7a;
+    --secondary: #e8430a;
+    --accent: #f0c040;
+    --bg: #f4f6fb;
+    --card: #fff;
+    --correct: #1a7a3a;
+    --wrong: #b71c1c;
+    --neutral: #4a5568;
+    --shadow: 0 4px 18px rgba(44,62,122,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: #1a1a2e; line-height: 1.6; }
+  
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a237e 100%);
+    color: white; padding: 2.5rem 2rem 2rem; text-align: center;
+  }
+  header h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.5px; }
+  header p { opacity: 0.85; font-size: 1.05rem; margin-top: 0.5rem; }
+  
+  nav { background: var(--primary); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; padding: 0.5rem 1rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  nav button {
+    background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.45rem 1rem; border-radius: 20px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  nav button:hover, nav button.active { background: var(--accent); color: #1a1a2e; border-color: var(--accent); }
+  
+  .section { display: none; padding: 2rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+  
+  .section-title { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
+  .section-sub { color: var(--neutral); margin-bottom: 2rem; font-size: 1rem; }
+  
+  .unit-header {
+    background: linear-gradient(90deg, var(--primary), #3949ab);
+    color: white; padding: 1rem 1.5rem; border-radius: 12px; margin: 2rem 0 1.2rem;
+    font-size: 1.15rem; font-weight: 700;
+  }
+  
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+  .concept-card {
+    background: var(--card); border-radius: 12px; padding: 1.2rem 1.4rem;
+    box-shadow: var(--shadow); border-left: 5px solid var(--secondary);
+  }
+  .concept-card h3 { color: var(--primary); font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .concept-card p { font-size: 0.93rem; color: #333; }
+  .concept-card .tag { display: inline-block; background: #e8eaf6; color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-top: 0.5rem; }
+
+  /* NEW: alert/highlight box */
+  .highlight-box {
+    background: #fff8e1; border: 2px solid var(--accent); border-radius: 12px;
+    padding: 1.2rem 1.5rem; margin: 1rem 0;
+  }
+  .highlight-box h4 { color: #7b5800; font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+  .highlight-box p, .highlight-box li { font-size: 0.93rem; color: #555; }
+  .highlight-box ul { padding-left: 1.2rem; }
+  .highlight-box li { margin-bottom: 0.3rem; }
+
+  /* NEW: interaction diagram */
+  .interaction-demo {
+    background: white; border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow);
+    margin: 1rem 0;
+  }
+  .interaction-demo h4 { color: var(--primary); font-weight: 700; margin-bottom: 1rem; }
+  .graph-container { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+  .graph-box { flex: 1; min-width: 260px; }
+  .graph-title { font-size: 0.85rem; font-weight: 700; color: var(--neutral); margin-bottom: 0.7rem; text-align: center; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 140px; padding: 0 10px; border-bottom: 2px solid #ccc; border-left: 2px solid #ccc; }
+  .bar-group { display: flex; gap: 4px; align-items: flex-end; flex: 1; justify-content: center; }
+  .bar { width: 28px; border-radius: 4px 4px 0 0; transition: all 0.3s; position: relative; }
+  .bar .bar-label { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; white-space: nowrap; font-weight: 600; color: var(--neutral); }
+  .bar .bar-val { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; font-weight: 700; }
+  .chart-legend { display: flex; gap: 1rem; margin-top: 1.8rem; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+  .graph-note { font-size: 0.85rem; color: #555; margin-top: 0.7rem; padding: 0.5rem 0.7rem; background: #f4f6fb; border-radius: 8px; }
+
+  /* flashcards */
+  #flashcard-section { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; display: none; }
+  #flashcard-section.active { display: block; }
+  .fc-controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .fc-controls select { padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid #ccc; font-size: 0.95rem; }
+  .fc-counter { font-size: 0.9rem; color: var(--neutral); margin-left: auto; }
+  .flashcard-wrapper { perspective: 1000px; width: 100%; max-width: 680px; height: 280px; margin: 0 auto 1.5rem; cursor: pointer; }
+  .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); border-radius: 18px; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; box-shadow: var(--shadow); text-align: center; }
+  .flashcard-front { background: linear-gradient(135deg, var(--primary) 0%, #3949ab 100%); color: white; }
+  .flashcard-front .fc-category { font-size: 0.78rem; font-weight: 700; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+  .flashcard-front .fc-term { font-size: 1.5rem; font-weight: 800; }
+  .flashcard-front .fc-hint { font-size: 0.82rem; opacity: 0.6; margin-top: 1.2rem; }
+  .flashcard-back { background: white; transform: rotateY(180deg); color: #1a1a2e; }
+  .flashcard-back .fc-def { font-size: 1rem; line-height: 1.6; }
+  .flashcard-back .fc-example { margin-top: 1rem; font-size: 0.88rem; color: var(--secondary); font-style: italic; }
+  .fc-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+  .btn { background: var(--primary); color: white; border: none; padding: 0.55rem 1.6rem; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn:hover { background: #1a237e; transform: translateY(-1px); }
+  .btn.secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .btn.secondary:hover { background: #e8eaf6; }
+  .fc-progress { width: 100%; max-width: 680px; margin: 1rem auto 0; background: #e2e8f0; border-radius: 10px; height: 8px; overflow: hidden; }
+  .fc-progress-bar { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--accent)); border-radius: 10px; transition: width 0.4s ease; }
+
+  /* quiz */
+  #quiz-section { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; display: none; }
+  #quiz-section.active { display: block; }
+  .quiz-header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .quiz-score-badge { background: var(--primary); color: white; padding: 0.4rem 1.2rem; border-radius: 20px; font-weight: 700; font-size: 0.95rem; }
+  .question-card { background: var(--card); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); border-top: 5px solid var(--primary); }
+  .q-number { font-size: 0.8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .q-unit-tag { display: inline-block; background: #e8eaf6; color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 8px; margin-bottom: 0.7rem; }
+  .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 1.2rem; color: #1a1a2e; }
+  .options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .option { padding: 0.85rem 1.2rem; border-radius: 10px; border: 2px solid #e2e8f0; cursor: pointer; font-size: 0.97rem; transition: all 0.18s; background: white; display: flex; align-items: flex-start; gap: 0.7rem; }
+  .option:hover:not(.disabled) { border-color: var(--primary); background: #f0f2ff; }
+  .option.correct { background: #e8f5e9; border-color: var(--correct); color: var(--correct); }
+  .option.wrong { background: #ffebee; border-color: var(--wrong); color: var(--wrong); }
+  .option.disabled { cursor: not-allowed; }
+  .option-label { font-weight: 700; min-width: 24px; }
+  .explanation { margin-top: 1rem; padding: 0.9rem 1.2rem; background: #f0f2ff; border-radius: 10px; font-size: 0.9rem; color: #1a1a2e; display: none; border-left: 4px solid var(--primary); }
+  .explanation.show { display: block; }
+  .quiz-filter { padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid #ccc; font-size: 0.95rem; }
+
+  /* tips */
+  .tip-card { background: linear-gradient(135deg, #fff8e1, #fff3cd); border-radius: 12px; padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 5px solid var(--accent); }
+  .tip-card h4 { color: #7b5800; font-weight: 700; margin-bottom: 0.3rem; }
+  .tip-card p { color: #555; font-size: 0.93rem; }
+
+  /* study notes */
+  .notes-accordion { margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .notes-accordion summary { background: var(--primary); color: white; padding: 1rem 1.4rem; font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .notes-accordion summary:after { content: '▼'; font-size: 0.8rem; transition: transform 0.3s; }
+  .notes-accordion[open] summary:after { transform: rotate(180deg); }
+  .notes-accordion-body { background: white; padding: 1.4rem; }
+  .key-concept { background: #f8f9ff; border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.7rem; border-left: 4px solid var(--secondary); }
+  .key-concept strong { color: var(--primary); }
+  table.covar-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 0.7rem; }
+  table.covar-table th { background: var(--primary); color: white; padding: 0.6rem 0.8rem; text-align: left; }
+  table.covar-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+  table.covar-table tr:nth-child(even) { background: #f4f6fb; }
+
+  /* NEW: criteria table */
+  table.criteria-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.7rem; }
+  table.criteria-table th { background: var(--primary); color: white; padding: 0.6rem 0.8rem; text-align: left; }
+  table.criteria-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  table.criteria-table tr:nth-child(even) { background: #f4f6fb; }
+  table.criteria-table td:first-child { font-weight: 700; color: var(--primary); width: 30%; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .flashcard-wrapper { height: 320px; }
+    .flashcard-front .fc-term { font-size: 1.2rem; }
+    .concept-grid { grid-template-columns: 1fr; }
+    .graph-container { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 Social Psychology — Exam 1 Study Guide</h1>
+  <p>UC Berkeley · PSYCH 160 · Chapters 1–4 · Koo et al. · Exam: Fri 2/27 @ 10am</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('study-notes', this)">📖 Study Notes</button>
+  <button onclick="showSection('flashcard-section', this)">🃏 Flashcards</button>
+  <button onclick="showSection('quiz-section', this)">✏️ Quiz</button>
+  <button onclick="showSection('tips-section', this)">💡 Exam Tips</button>
+</nav>
+
+<!-- ═══════════════════ STUDY NOTES ═══════════════════ -->
+<div id="study-notes" class="section active">
+  <div class="section-title">Study Notes</div>
+  <div class="section-sub">Expand each section to review key concepts — fully aligned with the official study guide.</div>
+
+  <!-- UNIT 1 -->
+  <details class="notes-accordion" open>
+    <summary>Unit 1 · What Is Social Psychology?</summary>
+    <div class="notes-accordion-body">
+      <div class="key-concept"><strong>Definition:</strong> The scientific study of the feelings, thoughts, and behaviors of individuals in social situations.</div>
+      <div class="key-concept"><strong>NOT the same as:</strong> Cognitive Psychology (internal processes, not social context), Sociology (groups/institutions, not individuals), Personality Psychology (stable traits, not situational influences).</div>
+      <div class="key-concept"><strong>Five General Themes:</strong>
+        <ol style="padding-left:1.2rem; margin-top:0.4rem;">
+          <li><strong>Social situations powerfully shape behavior</strong> — small situational changes can produce large behavioral differences (e.g., Milgram obedience studies).</li>
+          <li><strong>Construals matter</strong> — it's not the objective situation but how we <em>perceive</em> it that drives behavior.</li>
+          <li><strong>Automatic vs. controlled processing</strong> — much of social judgment happens unconsciously.</li>
+          <li><strong>Cultural and gender differences</strong> — many social processes vary across cultures (e.g., independent vs. interdependent self).</li>
+          <li><strong>Basic and applied science are connected</strong> — theoretical research has real-world implications.</li>
+        </ol>
+      </div>
+      <div class="key-concept"><strong>Situationism:</strong> Behavior is primarily determined by the external situation. Contrasts with <strong>Dispositionism:</strong> Behavior is primarily determined by internal traits/dispositions.</div>
+      <div class="key-concept"><strong>Construal:</strong> The subjective way we perceive, interpret, and comprehend events and others' behavior. Two people in the same situation can construe it very differently.</div>
+      <div class="key-concept"><strong>Schemas:</strong> Cognitive frameworks that organize and interpret information about the world. Guide attention, memory, and construal.</div>
+      <div class="key-concept"><strong>Automatic processes:</strong> Fast, unconscious, intuitive ("System 1"). <strong>Controlled processes:</strong> Slow, deliberate, analytical ("System 2").</div>
+      <div class="key-concept"><strong>Social Psychology ≠ Common Sense:</strong> Many findings are counterintuitive. The "I knew it all along" feeling = <em>hindsight bias</em>. Social psychology uses empirical methods to test what "common sense" only assumes.</div>
+      <div class="key-concept"><strong>Brief History:</strong> A young field; WWII was a major catalyst. Research on obedience (Milgram), propaganda, attitude change, and prejudice emerged from this era.</div>
+    </div>
+  </details>
+
+  <!-- UNIT 2 -->
+  <details class="notes-accordion">
+    <summary>Unit 2 · Research Methods</summary>
+    <div class="notes-accordion-body">
+      <div class="key-concept"><strong>Correlational Research:</strong> Measures two+ variables to see if related. CANNOT establish causation. Three interpretations: A→B, B→A, or Third Variable → A &amp; B.</div>
+      <div class="key-concept"><strong>Experimental Research:</strong> Researcher manipulates IV, measures DV, uses Random Assignment → can establish causation.</div>
+      <div class="key-concept"><strong>Independent Variable (IV):</strong> The manipulated variable — the hypothesized cause.</div>
+      <div class="key-concept"><strong>Dependent Variable (DV):</strong> The measured variable — the hypothesized effect. "Depends on" the IV.</div>
+      <div class="key-concept"><strong>Experimental vs. Control Condition:</strong> The experimental condition receives the treatment/manipulation; the control condition serves as the baseline/comparison, typically receiving no treatment or a neutral treatment.</div>
+      <div class="key-concept"><strong>Random Assignment:</strong> Every participant has an equal chance of being in any condition. Controls for pre-existing differences. This is what allows causal conclusions — NOT the same as random sampling.</div>
+      <div class="key-concept"><strong>Self-selection:</strong> Participants choose their own level of a variable → other traits may differ between groups, confounding results.</div>
+      <div class="key-concept"><strong>Third Variable Problem:</strong> Unmeasured variable causally influences both measured variables, producing a spurious correlation.</div>
+      <div class="key-concept"><strong>Internal Validity:</strong> Confidence that only the IV caused changes in the DV. Threats: selection bias, demand characteristics, differential attrition, experimenter bias, regression to the mean. <em>Increased by:</em> random assignment, control conditions, blind/double-blind procedures, standardized protocols.</div>
+      <div class="key-concept"><strong>External Validity:</strong> Degree to which findings generalize to real-world situations. <em>Increased by:</em> field experiments, diverse/representative samples, replication across populations and settings.</div>
+      <div class="key-concept"><strong>Reliability:</strong> Consistency of a measure across time (test-retest) or items (internal consistency).</div>
+      <div class="key-concept"><strong>Measurement Validity:</strong> Does the measure actually measure what it claims to?</div>
+      <div class="key-concept"><strong>Statistical Significance:</strong> Probability that a result could occur by chance (p &lt; .05 by convention). Does NOT mean the effect is large or practically important.</div>
+
+      <!-- NEW: Eight Evaluation Criteria -->
+      <div class="highlight-box" style="margin-top:1rem;">
+        <h4>⭐ The Eight Evaluation Criteria (Lecture)</h4>
+        <table class="criteria-table">
+          <tr><th>Criterion</th><th>What it means / how to improve it</th></tr>
+          <tr><td>1. Internal Validity</td><td>Only the IV explains the DV. Improved by random assignment, control conditions, blinding.</td></tr>
+          <tr><td>2. External Validity</td><td>Findings generalize to real world. Improved by field experiments, diverse samples, replication.</td></tr>
+          <tr><td>3. Construct Validity</td><td>The IV and DV operationalizations actually capture the theoretical constructs intended.</td></tr>
+          <tr><td>4. Statistical Validity</td><td>Appropriate statistical tests used; sufficient statistical power; results not due to chance (p &lt; .05).</td></tr>
+          <tr><td>5. Reliability</td><td>Measures are consistent across time and items. Improved by using multiple items, test-retest checks.</td></tr>
+          <tr><td>6. Replication</td><td>Same results found by independent researchers in new samples.</td></tr>
+          <tr><td>7. Effect Size</td><td>How large or practically meaningful is the effect? Statistical significance ≠ large effect.</td></tr>
+          <tr><td>8. Ethical Standards</td><td>APA guidelines: informed consent, debriefing, minimizing harm, protecting privacy.</td></tr>
+        </table>
+      </div>
+
+      <!-- NEW: Why Results Don't Replicate -->
+      <div class="highlight-box">
+        <h4>🔁 Why Results Sometimes Fail to Replicate</h4>
+        <ul>
+          <li><strong>Small sample sizes</strong> — underpowered studies produce unreliable estimates; small N inflates false positive rates.</li>
+          <li><strong>Publication bias</strong> — journals preferentially publish significant results; "file drawer problem" hides null findings.</li>
+          <li><strong>p-hacking / researcher degrees of freedom</strong> — testing many analyses and reporting only significant ones inflates false positive rate.</li>
+          <li><strong>HARKing (Hypothesizing After Results Known)</strong> — presenting post-hoc findings as if they were predicted in advance.</li>
+          <li><strong>Demand characteristics &amp; experimenter bias</strong> — participants or experimenters unconsciously behave in ways that confirm the hypothesis.</li>
+          <li><strong>Situational specificity</strong> — the original context (sample, setting, time period) may not generalize.</li>
+          <li><strong>Fraud / data fabrication</strong> — rare but real (e.g., Stapel case in social psychology).</li>
+        </ul>
+      </div>
+
+      <!-- NEW: Reading Graphs / Main Effects / Interactions -->
+      <div class="highlight-box">
+        <h4>📊 Reading Graphs: Main Effects &amp; Interactions</h4>
+        <p style="margin-bottom:0.7rem;"><strong>Main effect:</strong> The overall effect of ONE independent variable on the DV, averaging across levels of other variables.</p>
+        <p style="margin-bottom:0.7rem;"><strong>Interaction effect:</strong> When the effect of one IV on the DV <em>depends on</em> the level of another IV. Lines in a line graph are NOT parallel when there is an interaction.</p>
+        <p style="margin-bottom:0.7rem;"><strong>Key rule:</strong> You can have a main effect without an interaction, an interaction without a main effect, both, or neither.</p>
+        <p style="margin-bottom:0.7rem;"><strong>Group differences ≠ individual predictions:</strong> Even when groups differ on average, distributions overlap enormously. You cannot predict an individual's score from their group membership alone.</p>
+      </div>
+
+      <div class="interaction-demo">
+        <h4>📈 Interactive Example: Main Effect vs. Interaction</h4>
+        <div class="graph-container">
+          <div class="graph-box">
+            <div class="graph-title">Main Effect Only (Parallel Lines = No Interaction)</div>
+            <div class="bar-chart">
+              <div class="bar-group">
+                <div class="bar" style="height:60px;background:#2c3e7a;"><span class="bar-val" style="color:#2c3e7a">60</span><span class="bar-label">Low Stress</span></div>
+                <div class="bar" style="height:60px;background:#e8430a;"><span class="bar-val" style="color:#e8430a">60</span><span class="bar-label"></span></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:100px;background:#2c3e7a;"><span class="bar-val" style="color:#2c3e7a">100</span><span class="bar-label">High Stress</span></div>
+                <div class="bar" style="height:100px;background:#e8430a;"><span class="bar-val" style="color:#e8430a">100</span><span class="bar-label"></span></div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#2c3e7a"></div> Control</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#e8430a"></div> Treatment</div>
+            </div>
+            <div class="graph-note">Both groups rise equally → main effect of stress, NO interaction. Lines would be parallel.</div>
+          </div>
+          <div class="graph-box">
+            <div class="graph-title">Interaction Effect (Non-Parallel Lines)</div>
+            <div class="bar-chart">
+              <div class="bar-group">
+                <div class="bar" style="height:50px;background:#2c3e7a;"><span class="bar-val" style="color:#2c3e7a">50</span><span class="bar-label">Low Stress</span></div>
+                <div class="bar" style="height:80px;background:#e8430a;"><span class="bar-val" style="color:#e8430a">80</span><span class="bar-label"></span></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar" style="height:90px;background:#2c3e7a;"><span class="bar-val" style="color:#2c3e7a">90</span><span class="bar-label">High Stress</span></div>
+                <div class="bar" style="height:55px;background:#e8430a;"><span class="bar-val" style="color:#e8430a">55</span><span class="bar-label"></span></div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#2c3e7a"></div> Control</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#e8430a"></div> Treatment</div>
+            </div>
+            <div class="graph-note">Effect of stress differs by group → INTERACTION. The treatment reverses the direction of the stress effect.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-concept"><strong>Field Experiment:</strong> Conducted in naturalistic settings — high external validity. Participants typically unaware they're in a study.</div>
+      <div class="key-concept"><strong>Natural Experiment:</strong> Takes advantage of naturally occurring events that approximate random assignment (e.g., lottery winners). Enables causal inference without manipulation.</div>
+      <div class="key-concept"><strong>Longitudinal Study:</strong> Same participants measured over time. Can rule out reverse causation but not third variable problems.</div>
+      <div class="key-concept"><strong>Basic vs. Applied Science:</strong> Basic = seeks fundamental knowledge. Applied = uses knowledge to solve real problems. The two feed each other in social psychology.</div>
+    </div>
+  </details>
+
+  <!-- UNIT 3 -->
+  <details class="notes-accordion">
+    <summary>Unit 3 · The Social Self</summary>
+    <div class="notes-accordion-body">
+      <div class="key-concept"><strong>Self-concept:</strong> The totality of beliefs and feelings one holds about oneself. Fundamentally social — shaped through interaction with others.</div>
+      <div class="key-concept"><strong>Self-schema:</strong> Cognitive structures from past experience that represent beliefs/feelings about oneself in specific domains. Guide processing of self-relevant information.</div>
+      <div class="key-concept"><strong>Working Self-Concept:</strong> The subset of self-knowledge activated in a given situation. The self is contextually variable.</div>
+      <div class="key-concept"><strong>Reflected Self-Appraisals:</strong> Beliefs about what others think of us. Influence our self-concept (Cooley's "looking-glass self").</div>
+      <div class="key-concept"><strong>Distinctiveness Hypothesis:</strong> Distinctive attributes within a social context become more self-defining. Study: McGuire et al. — children more likely to mention their ethnic minority status when in a majority-outgroup environment.</div>
+      <div class="key-concept"><strong>Social Comparison Theory (Festinger):</strong> Without objective standards, people evaluate abilities and attitudes by comparing to relevant others. Upward comparison → motivate or deflate. Downward comparison → boosts self-esteem.</div>
+      <div class="key-concept"><strong>Social Identity:</strong> Aspects of self tied to group memberships. When salient → self-stereotyping.</div>
+
+      <!-- NEW: Markus & Kitayama -->
+      <div class="highlight-box">
+        <h4>🌍 Markus &amp; Kitayama's Model of Culture &amp; Self</h4>
+        <p style="margin-bottom:0.5rem;">Markus &amp; Kitayama (1991) argued that cultures provide fundamentally different models of selfhood that shape cognition, emotion, and motivation.</p>
+        <p style="margin-bottom:0.5rem;"><strong>Independent self-construal (Western cultures):</strong> The self is a bounded, autonomous entity. Self-worth comes from personal achievements, expressing unique traits, and standing out. Emotions tend to be ego-focused (pride, anger).</p>
+        <p style="margin-bottom:0.5rem;"><strong>Interdependent self-construal (East Asian, Latin American, and many other cultures):</strong> The self is relational and context-embedded. Self-worth comes from fitting in, fulfilling roles, maintaining harmony. Emotions tend to be other-focused (shame, sympathy).</p>
+        <p style="margin-bottom:0.5rem;"><strong>Implications for self-esteem:</strong> Western positive illusions (BTAE, self-enhancement) are less common in interdependent cultures. Japanese participants show less self-enhancement and more modesty. However, they may show self-enhancement in group-relevant domains.</p>
+        <p><strong>Key distinction:</strong> Independent cultures → self-esteem reflects personal achievement. Interdependent cultures → self-esteem reflects relational harmony and meeting obligations.</p>
+      </div>
+
+      <!-- NEW: Cultural self-esteem study -->
+      <div class="highlight-box">
+        <h4>📝 Empirical Study: Cultural Differences in Self-Esteem</h4>
+        <p><strong>Heine et al. (1999) / Cross-cultural BTAE research:</strong> Compared self-enhancement (better-than-average effect) across North American and East Asian samples. North Americans reliably rated themselves above average on positive traits. Japanese participants showed no such self-enhancement bias — they were equally likely to rate themselves below average. Conclusion: positive illusions and the better-than-average effect are not universal; they are culturally specific to independent self-construal contexts.</p>
+      </div>
+
+      <div class="key-concept"><strong>Independent (individualistic) culture:</strong> Self as distinct, autonomous, with attributes apart from relationships. Emphasis on uniqueness, personal goals. Common in Western cultures.</div>
+      <div class="key-concept"><strong>Interdependent (collectivistic) culture:</strong> Self as linked to others; defined by roles, relationships, context. Emphasis on harmony, group goals. Common in East Asian, Latin American cultures.</div>
+      <div class="key-concept"><strong>Self-Esteem:</strong> The overall positive or negative evaluation of oneself.</div>
+      <div class="key-concept"><strong>Trait Self-Esteem:</strong> Stable, enduring self-regard. <strong>State Self-Esteem:</strong> Dynamic, momentary fluctuations.</div>
+      <div class="key-concept"><strong>Contingencies of Self-Worth (Crocker):</strong> Self-esteem rises/falls with successes and failures in personally important domains.</div>
+      <div class="key-concept"><strong>Sociometer Hypothesis (Leary):</strong> Self-esteem is an internal gauge of social inclusion/exclusion — not just a measure of merit.</div>
+      <div class="key-concept"><strong>Self-Complexity (Linville):</strong> Many distinct self-aspects = buffer against setbacks. Low complexity = greater emotional swings.</div>
+      <div class="key-concept"><strong>Positive Illusions &amp; BTAE:</strong> Most people believe they are above average on desirable attributes — statistically impossible. More common in Western/independent cultures. Can promote well-being but also lead to poor decisions and overconfidence.</div>
+      <div class="key-concept"><strong>Self-Enhancement:</strong> Motivation to see oneself favorably. <strong>Self-Verification:</strong> Motivation to confirm existing self-views even if negative — provides stability.</div>
+      <div class="key-concept"><strong>Self-Affirmation Theory (Steele):</strong> After a self-threat, affirm a valued but unrelated aspect of the self to restore overall self-integrity.</div>
+      <div class="key-concept"><strong>Self-Evaluation Maintenance (SEM) Model:</strong> A close other's performance in a self-relevant domain threatens self-esteem; in an irrelevant domain, it allows basking in reflected glory.</div>
+      <div class="key-concept"><strong>Self-Discrepancy Theory (Higgins):</strong> Actual vs. Ideal Self gap → dejection (sadness, shame). Actual vs. Ought Self gap → agitation (guilt, anxiety).</div>
+      <div class="key-concept"><strong>Promotion Focus:</strong> Approaching ideal-self standards; seeking positive outcomes. Independent cultures, associated with men. <strong>Prevention Focus:</strong> Avoiding ought-self failures; preventing negative outcomes. Interdependent cultures.</div>
+      <div class="key-concept"><strong>Self-Regulation &amp; Implementation Intentions:</strong> "If-then" plans: "If X situation, then I will do Y." Allows automatic execution of goal-directed behavior, bypassing the need for willpower in the moment.</div>
+      <div class="key-concept"><strong>Construal Level Theory &amp; Self-Control:</strong> Abstract construal keeps long-term goals in focus → better self-control. Concrete construal emphasizes immediate rewards → undermines self-control.</div>
+      <div class="key-concept"><strong>Self-Presentation / Impression Management:</strong> Deliberate efforts to shape others' impressions. Face = public image we want others to maintain.</div>
+      <div class="key-concept"><strong>Self-Monitoring:</strong> High = chameleon, adjusts to situations. Low = guided by internal states, consistent across contexts.</div>
+      <div class="key-concept"><strong>Self-Handicapping:</strong> Creating obstacles before performance to provide external excuses for potential failure. Protects self from unflattering internal (ability) attribution. ≠ self-fulfilling prophecy (see below).</div>
+
+      <!-- NEW: Koo et al. expanded -->
+      <div class="highlight-box">
+        <h4>📄 Koo et al. (2023) — Full Study Breakdown</h4>
+        <p style="margin-bottom:0.5rem;"><strong>Overall Research Question:</strong> Does having personally experienced upward social mobility (becoming rich after being poor/middle class) change how wealthy individuals perceive and respond to poverty?</p>
+        <p style="margin-bottom:0.5rem;"><strong>Study 1a — Born-rich vs. Became-rich perceptions:</strong><br>
+        IV: Whether rich participants were born rich or became rich.<br>
+        DV: Attributions about why poor people are poor (internal/external); empathy toward poor people.<br>
+        Finding: Became-rich participants attributed poverty more to external circumstances; born-rich attributed poverty more to personal laziness.</p>
+        <p style="margin-bottom:0.5rem;"><strong>Study 1b — Controlling for "hardworking":</strong><br>
+        Ruled out the alternative explanation that became-rich individuals differ only because they see themselves as hardworking, not because they perceive mobility as more difficult.</p>
+        <p style="margin-bottom:0.5rem;"><strong>Study 2 — Among rich individuals only:</strong><br>
+        IV: Upward mobility experience vs. born-rich<br>
+        DV: Support for redistribution / wealth taxes<br>
+        Key mediator: Perceiving upward mobility as difficult.<br>
+        Finding: Became-rich supported redistribution more, mediated by perceiving the path to wealth as harder.</p>
+        <p style="margin-bottom:0.5rem;"><strong>Main Conclusion:</strong> Personal experience with upward mobility shifts wealthy individuals toward more empathy and structural attributions for poverty, because it makes the difficulty of that journey salient.</p>
+        <p><strong>Generating new hypotheses from these results:</strong> You might predict: (1) Exposure to narratives of upward mobility struggle could produce the same empathy effect in born-rich individuals — test by randomly assigning born-rich participants to read such narratives; (2) The effect may be moderated by how recent or emotionally salient the mobility experience is — test by measuring time since economic transition; (3) Similar effects might occur for other forms of inequality (race, gender) — test with analogous studies on other privileged groups who have experienced relevant hardship.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIT 4 -->
+  <details class="notes-accordion">
+    <summary>Unit 4 · Social Cognition</summary>
+    <div class="notes-accordion-body">
+      <div class="key-concept"><strong>Social Cognition:</strong> How people perceive, remember, and interpret social information — focused on errors, biases, and shortcuts.</div>
+      <div class="key-concept"><strong>Cognitive Miser:</strong> People use minimal cognitive effort — relying on shortcuts. Adaptive strategy that sometimes causes errors.</div>
+
+      <!-- NEW: Gorilla video -->
+      <div class="highlight-box">
+        <h4>🦍 The Gorilla Video (Simons &amp; Chabris) — Selective Attention Demo</h4>
+        <p>In lecture, you watched a video in which participants counted basketball passes. Most people counting passes failed to notice a person in a gorilla suit walk through the scene — even though it was obvious when attention wasn't focused on counting. This demonstrates:</p>
+        <ul style="margin-top:0.4rem;">
+          <li><strong>Inattentional blindness:</strong> We fail to perceive stimuli that are not the focus of our attention, even when they are clearly visible.</li>
+          <li><strong>Top-down processing dominates:</strong> Our attentional focus (task = count passes) acts like a schema that filters out incongruent stimuli.</li>
+          <li><strong>Relevance to social cognition:</strong> Just as we miss the gorilla, we can fail to notice situational factors when we are focused on a person's behavior — contributing to the FAE.</li>
+          <li><strong>Key point for exam:</strong> The video was used to support the existence of perceptual and attentional biases in everyday judgment.</li>
+        </ul>
+      </div>
+
+      <div class="key-concept"><strong>Snap Judgments:</strong> Rapid trait inferences from thin slices of behavior. Todorov &amp; Willis (2006): impressions form in &lt;100ms; competence judgments from faces predicted election outcomes.</div>
+      <div class="key-concept"><strong>Bottom-Up Processing:</strong> Data-driven; based on incoming stimuli. <strong>Top-Down Processing:</strong> Theory-driven; filters new info through preexisting schemas and expectations.</div>
+      <div class="key-concept"><strong>Schema:</strong> Cognitive framework organizing related information. Guides attention, memory, behavior. Activated by priming or chronic use.</div>
+
+      <!-- NEW: Schema effects detailed -->
+      <div class="highlight-box">
+        <h4>🧩 How Schemas Affect Judgment (Four Ways)</h4>
+        <ul>
+          <li><strong>Attention:</strong> We notice schema-consistent information and miss schema-inconsistent information. (e.g., seeing what we expect to see in someone we've judged as hostile.)</li>
+          <li><strong>Memory:</strong> We remember schema-consistent information better. Ambiguous information gets encoded in schema-consistent ways (e.g., Zadny &amp; Gerard: burglar vs. swimmer story — same house, different things remembered).</li>
+          <li><strong>Construal:</strong> We interpret ambiguous behavior in schema-consistent ways (e.g., "shoves" → aggressive vs. playful depending on prior priming).</li>
+          <li><strong>Behavior:</strong> Schemas can create self-fulfilling prophecies — we behave toward others in ways that elicit the expected behavior from them.</li>
+        </ul>
+      </div>
+
+      <div class="key-concept"><strong>Priming:</strong> Exposure to a stimulus activates related schemas → influences subsequent judgments, often without awareness. (e.g., Bargh et al.: words related to elderly → people walk slower.)</div>
+      <div class="key-concept"><strong>Chronic Accessibility:</strong> Frequently-used schemas become habitually accessible and applied readily.</div>
+      <div class="key-concept"><strong>Heuristics:</strong> Mental shortcuts — rules of thumb. Normally useful but can cause systematic errors.</div>
+      <div class="key-concept"><strong>Availability Heuristic:</strong> Judge frequency/probability by ease of recall. Overestimates dramatic/memorable/recent events (plane crashes), underestimates mundane ones (car crashes).</div>
+      <div class="key-concept"><strong>Representativeness Heuristic:</strong> Judge probability by similarity to prototype. Neglects base-rate information. ("Tom = quiet, likes puzzles → must be a CS major" — ignores how many CS majors vs. other majors exist.)</div>
+      <div class="key-concept"><strong>Anchoring &amp; Adjustment Heuristic:</strong> Start from an initial value (anchor) and adjust insufficiently. Anchors bias estimates even when arbitrary (salary negotiations, price perceptions).</div>
+      <div class="key-concept"><strong>Base-Rate Information:</strong> Statistical population data. Often ignored when vivid individuating information is available.</div>
+      <div class="key-concept"><strong>Illusory Correlation:</strong> Perceiving a relationship between variables that doesn't exist. Driven by availability + representativeness. Feeds stereotypes about minority groups.</div>
+      <div class="key-concept"><strong>Fluency:</strong> Subjective ease of processing. Fluent = judged more valid, famous, accurate. Disfluency triggers careful, analytical thought.</div>
+      <div class="key-concept"><strong>Confirmation Bias:</strong> Seek, interpret, and remember information that confirms preexisting beliefs.</div>
+      <div class="key-concept"><strong>Primacy Effect:</strong> First information sets the interpretive frame for all subsequent information. <strong>Recency Effect:</strong> Last information is most available in memory at time of judgment.</div>
+      <div class="key-concept"><strong>Framing Effects:</strong> The way information is presented influences judgment without changing objective content. Spin framing = deliberate language choices to highlight certain aspects.</div>
+      <div class="key-concept"><strong>Construal Level Theory (Trope &amp; Liberman):</strong> Psychologically distant events → abstract construal. Near events → concrete construal. Affects planning, self-control, motivation.</div>
+      <div class="key-concept"><strong>Planning Fallacy:</strong> Underestimate task time because we think abstractly about the future. Fix: think concretely about past similar experiences.</div>
+      <div class="key-concept"><strong>Self-Fulfilling Prophecy vs. Self-Handicapping:</strong> In a <em>self-fulfilling prophecy</em>, a belief causes behaviors that make the belief come true (other-directed; often unconscious). In <em>self-handicapping</em>, a person deliberately creates obstacles to protect their own self-concept from failure attributions (self-directed; preemptive excuse). The key difference: SFP involves an expectation shaping outcomes; self-handicapping involves intentionally creating an obstacle before performance.</div>
+      <div class="key-concept"><strong>Pluralistic Ignorance:</strong> Everyone privately rejects a norm but publicly conforms, assuming others agree. Real-world consequences: no one speaks up in class, bystander non-intervention, tolerance of problematic group norms.</div>
+
+      <div style="margin-top:1.2rem"><strong>Attribution Theory:</strong></div>
+      <div class="key-concept"><strong>Internal (dispositional) Attribution:</strong> Behavior caused by person's traits/abilities. <strong>External (situational) Attribution:</strong> Caused by circumstances, luck, context.</div>
+      <div class="key-concept"><strong>Three Dimensions (Weiner):</strong> Locus (internal/external), Stability (stable/unstable), Controllability (controllable/uncontrollable).</div>
+      <div class="key-concept"><strong>Kelley's Covariation Model:</strong> Three types of information used to attribute behavior:</div>
+      <table class="covar-table">
+        <tr><th>Dimension</th><th>High</th><th>Low</th><th>Attribution</th></tr>
+        <tr><td><strong>Consensus</strong></td><td>Everyone behaves this way</td><td>Only this person</td><td>High → situational</td></tr>
+        <tr><td><strong>Distinctiveness</strong></td><td>Only toward this stimulus</td><td>Toward all stimuli</td><td>High → situational</td></tr>
+        <tr><td><strong>Consistency</strong></td><td>Always behaves this way here</td><td>Rarely behaves this way here</td><td>Low → situational</td></tr>
+      </table>
+      <div class="key-concept" style="margin-top:0.7rem"><strong>Rule:</strong> High C+D+C → Situational. Low C+D but High Consistency → Dispositional.</div>
+      <div class="key-concept"><strong>Discounting Principle:</strong> Multiple plausible causes → reduce confidence in any one. <strong>Augmentation Principle:</strong> Behavior despite inhibitory forces → increase weight of dispositional cause.</div>
+      <div class="key-concept"><strong>Counterfactual Thinking:</strong> "What if" thinking amplifies emotions. Closer the near-miss, stronger the reaction. Silver medalists &gt; bronze in regret.</div>
+      <div class="key-concept"><strong>FAE / Correspondence Bias:</strong> Overattribute others' behavior to disposition; underweight situation. Ross et al. (1977) quiz game study: questioners rated as more knowledgeable than contestants, ignoring the situational advantage of the questioner role.</div>
+      <div class="key-concept"><strong>Two explanations for FAE:</strong> (1) Just-World Hypothesis — need to believe people get what they deserve; (2) Perceptual Salience — people "engulf the field" more than situations do.</div>
+      <div class="key-concept"><strong>Actor-Observer Bias:</strong> Actors → situational attributions for own behavior. Observers → dispositional attributions for others' behavior.</div>
+      <div class="key-concept"><strong>Self-Serving Attributional Bias:</strong> Successes → internal (ability, effort). Failures → external (bad luck, unfair test). Protects self-esteem.</div>
+
+      <!-- NEW: Real-world importance of attribution -->
+      <div class="highlight-box">
+        <h4>⚖️ Why Attribution Matters in the Real World</h4>
+        <ul>
+          <li><strong>Penal/criminal justice system:</strong> Dispositional attributions (he is a bad person) lead to harsher sentences and less rehabilitation focus. Situational attributions (systemic poverty, trauma) lead to more rehabilitative approaches. The FAE in judges and juries can produce unjust outcomes.</li>
+          <li><strong>Health behaviors:</strong> A person who attributes illness to internal, stable causes ("I am a sickly person") may feel helpless and not seek treatment. External, unstable attributions ("I caught a bug") motivate action.</li>
+          <li><strong>Mental health:</strong> Pessimistic attributional styles (internal, stable, global for negative events) predict depression and learned helplessness.</li>
+          <li><strong>Poverty &amp; inequality:</strong> Dispositional attributions for poverty ("poor people are lazy") reduce support for redistributive policies. Situational attributions increase support. See Koo et al. (2023).</li>
+          <li><strong>Academic achievement:</strong> Students with growth mindsets make unstable, specific attributions for failure ("I didn't study enough for this test") → persist and improve. Fixed mindset students make stable attributions ("I'm not smart") → give up.</li>
+        </ul>
+      </div>
+
+      <div class="key-concept"><strong>Culture and FAE:</strong> Masuda &amp; Nisbett (2001): Japanese participants paid more attention to background/context in visual scenes; Americans focused on focal objects. Interdependent cultures → holistic, context-sensitive attention → less FAE.</div>
+      <div class="key-concept"><strong>Attributional Styles:</strong> Optimistic: external/unstable/specific for bad events; internal/stable/global for good. Pessimistic: opposite pattern. Predicts health, depression, effort, and resilience.</div>
+    </div>
+  </details>
+</div>
+
+<!-- ═══════════════════ FLASHCARDS ═══════════════════ -->
+<div id="flashcard-section" class="section">
+  <div class="section-title">🃏 Flashcards</div>
+  <div class="section-sub">Click a card to flip it. Filter by unit or shuffle the deck.</div>
+  <div class="fc-controls">
+    <label><strong>Filter:</strong></label>
+    <select id="fc-filter" onchange="filterFlashcards()">
+      <option value="all">All Units</option>
+      <option value="unit1">Unit 1 · What Is Social Psychology?</option>
+      <option value="unit2">Unit 2 · Research Methods</option>
+      <option value="unit3">Unit 3 · The Social Self</option>
+      <option value="unit4">Unit 4 · Social Cognition</option>
+    </select>
+    <button class="btn secondary" onclick="shuffleCards()">🔀 Shuffle</button>
+    <span class="fc-counter" id="fc-counter">Card 1 of ?</span>
+  </div>
+  <div class="flashcard-wrapper" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-face flashcard-front">
+        <div class="fc-category" id="fc-cat"></div>
+        <div class="fc-term" id="fc-term"></div>
+        <div class="fc-hint">Click to reveal definition →</div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div class="fc-def" id="fc-def"></div>
+        <div class="fc-example" id="fc-ex"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+  <div class="fc-nav" style="margin-top:1.2rem">
+    <button class="btn secondary" onclick="prevCard()">← Previous</button>
+    <button class="btn" onclick="nextCard()">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ QUIZ ═══════════════════ -->
+<div id="quiz-section" class="section">
+  <div class="section-title">✏️ Multiple Choice Quiz</div>
+  <div class="section-sub">Select your filter, then test yourself. Explanations appear after each answer.</div>
+  <div class="quiz-header">
+    <select class="quiz-filter" id="quiz-filter" onchange="buildQuiz()">
+      <option value="all">All Units</option>
+      <option value="unit1">Unit 1</option>
+      <option value="unit2">Unit 2</option>
+      <option value="unit3">Unit 3</option>
+      <option value="unit4">Unit 4</option>
+    </select>
+    <div class="quiz-score-badge" id="quiz-score-badge">Score: 0 / 0</div>
+    <button class="btn secondary" onclick="buildQuiz()">🔄 Restart</button>
+  </div>
+  <div id="quiz-container"></div>
+</div>
+
+<!-- ═══════════════════ EXAM TIPS ═══════════════════ -->
+<div id="tips-section" class="section">
+  <div class="section-title">💡 Exam Tips &amp; Study Strategies</div>
+  <div class="section-sub">Fully aligned with the official Exam 1 study guide. Exam: Fri 2/27 at 10am. 25 MC + 2 short answer. 50 min.</div>
+
+  <div class="tip-card"><h4>🔬 Know Your Study Descriptions</h4><p>For every key study (Ross et al. quiz game / FAE; Milgram / situationism; Koo et al. 2023; Masuda &amp; Nisbett / culture &amp; FAE; Todorov &amp; Willis / snap judgments; McGuire / distinctiveness), know: the main question, IV(s), DV(s), key finding, and conclusion.</p></div>
+  <div class="tip-card"><h4>🦍 Remember the Gorilla Video</h4><p>It demonstrates inattentional blindness and top-down attentional filtering. The point: just as we miss the gorilla when focused on counting, we miss situational factors when focused on a person → supports the FAE and the cognitive miser framework.</p></div>
+  <div class="tip-card"><h4>⚖️ Correlation ≠ Causation</h4><p>Always apply the three interpretations: A→B, B→A, or third variable → both. Only a true experiment with random assignment establishes causation. Know the difference between negative and positive correlations and what each means.</p></div>
+  <div class="tip-card"><h4>📊 Master Graphs: Main Effects vs. Interactions</h4><p>Parallel lines in a line graph = no interaction (main effects only). Non-parallel or crossing lines = interaction. You may be asked to describe what a graph shows — practice putting the pattern into words: "There is a main effect of X such that… There is an interaction such that the effect of X depends on Y…"</p></div>
+  <div class="tip-card"><h4>🔁 Know Why Studies Don't Replicate</h4><p>Key reasons: small samples, publication bias, p-hacking, HARKing, demand characteristics, experimenter bias, situational specificity. These may appear in MC or short-answer questions about evaluating research quality.</p></div>
+  <div class="tip-card"><h4>⭐ Know All Eight Evaluation Criteria</h4><p>Internal validity, external validity, construct validity, statistical validity, reliability, replication, effect size, ethical standards. Be able to define each and give an example of a threat to it or a way to improve it.</p></div>
+  <div class="tip-card"><h4>🌍 Culture Moderates Everything</h4><p>Markus &amp; Kitayama's model is key: independent vs. interdependent self-construal affects self-esteem, BTAE, FAE (Masuda &amp; Nisbett), promotion vs. prevention focus, and attribution styles. For any finding, ask: does culture moderate this?</p></div>
+  <div class="tip-card"><h4>📊 Kelley's Model — Master the Table</h4><p>High consensus + high distinctiveness + high consistency = situational. Low consensus + low distinctiveness + high consistency = dispositional. Practice on novel examples until it's automatic.</p></div>
+  <div class="tip-card"><h4>🎯 Distinguish Similar Concepts</h4><p>Self-handicapping vs. self-fulfilling prophecy. Primacy vs. recency. FAE vs. actor-observer vs. self-serving bias. Ideal self vs. ought self. Promotion vs. prevention focus. Main effect vs. interaction. These are classic exam traps.</p></div>
+  <div class="tip-card"><h4>📄 Koo et al. — Be Ready to Generate Hypotheses</h4><p>The exam may ask you to speculate on follow-up studies. Practice: "Based on Koo et al., what would you predict if X? How would you test it?" Think: what other groups experience relevant hardship? What mediates the effect? What would moderate it?</p></div>
+  <div class="tip-card"><h4>⚖️ Why Attribution Matters in Real Life</h4><p>Be able to give concrete examples: criminal justice (dispositional → harsher sentences), health behavior (stable attributions → helplessness), poverty policy (external attributions → support for redistribution). These may appear in short-answer questions.</p></div>
+  <div class="tip-card"><h4>🧠 Anti-Planning Fallacy</h4><p>The study guide literally says "don't fall victim to this while studying!" Start NOW. Use implementation intentions: "If it is [specific time], then I will review [specific unit]." Think concretely about how long each section will take based on past experience.</p></div>
+
+  <div class="unit-header" style="margin-top: 2rem;">High-Priority Terms Checklist</div>
+  <div class="concept-grid">
+    <div class="concept-card"><h3>Social Psychology</h3><p>Scientific study of feelings, thoughts, behaviors in social situations.</p><span class="tag">Unit 1</span></div>
+    <div class="concept-card"><h3>Situationism</h3><p>Behavior is driven primarily by external situational forces.</p><span class="tag">Unit 1</span></div>
+    <div class="concept-card"><h3>Main Effect vs. Interaction</h3><p>Main effect = overall IV effect. Interaction = IV effect depends on another IV. Non-parallel lines = interaction.</p><span class="tag">Unit 2</span></div>
+    <div class="concept-card"><h3>8 Evaluation Criteria</h3><p>Internal validity, external validity, construct validity, statistical validity, reliability, replication, effect size, ethical standards.</p><span class="tag">Unit 2</span></div>
+    <div class="concept-card"><h3>Why Studies Don't Replicate</h3><p>Small N, publication bias, p-hacking, HARKing, demand characteristics, situational specificity.</p><span class="tag">Unit 2</span></div>
+    <div class="concept-card"><h3>Random Assignment</h3><p>Equal chance of any condition → controls individual differences → allows causal conclusions.</p><span class="tag">Unit 2</span></div>
+    <div class="concept-card"><h3>Markus &amp; Kitayama</h3><p>Independent self = autonomous, trait-based. Interdependent self = relational, role-based. Different implications for self-esteem and emotion.</p><span class="tag">Unit 3</span></div>
+    <div class="concept-card"><h3>FAE</h3><p>Overattribute others' behavior to disposition, underweight situation. Ross et al. quiz game study.</p><span class="tag">Unit 4</span></div>
+    <div class="concept-card"><h3>Self-Discrepancy Theory</h3><p>Actual vs. ideal → dejection. Actual vs. ought → agitation.</p><span class="tag">Unit 3</span></div>
+    <div class="concept-card"><h3>Gorilla Video</h3><p>Inattentional blindness — we miss what we don't attend to. Supports top-down processing and FAE.</p><span class="tag">Unit 4</span></div>
+    <div class="concept-card"><h3>Attribution in Real Life</h3><p>Matters for: criminal justice, health, poverty policy, academic achievement. Dispositional → punish; Situational → reform.</p><span class="tag">Unit 4</span></div>
+    <div class="concept-card"><h3>Koo et al. (2023)</h3><p>Upward mobility experience → more empathy for poor + external attributions for poverty, mediated by perceiving mobility as difficult.</p><span class="tag">Unit 3</span></div>
+    <div class="concept-card"><h3>Self-Fulfilling Prophecy vs. Self-Handicapping</h3><p>SFP: belief → behavior → outcome confirms belief (other-directed). SH: create excuse before performance (self-directed).</p><span class="tag">Unit 4</span></div>
+    <div class="concept-card"><h3>Kelley's Covariation</h3><p>High C+D+C = situational. Low C+D + High consistency = dispositional.</p><span class="tag">Unit 4</span></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════ NAVIGATION ═══════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'flashcard-section') initFlashcards();
+  if (id === 'quiz-section') buildQuiz();
+}
+
+// ═══════════════════ FLASHCARD DATA ═══════════════════
+const allCards = [
+  // UNIT 1
+  {unit:'unit1', term:'Social Psychology', def:'The scientific study of the feelings, thoughts, and behaviors of individuals in social situations.', ex:'Example: Studying why bystanders fail to help in emergencies.'},
+  {unit:'unit1', term:'Situationism', def:'The view that behavior is primarily determined by external situational forces rather than internal traits or dispositions.', ex:'Milgram\'s obedience study: ordinary people administered shocks because of situational pressure, not sadism.'},
+  {unit:'unit1', term:'Dispositionism', def:'The view that behavior is primarily caused by a person\'s enduring internal traits, character, or personality.', ex:'Cheating is explained by the person\'s dishonest character, not the situation.'},
+  {unit:'unit1', term:'Construal', def:'The subjective process of perceiving, interpreting, and making sense of events and people. The same situation can be construed differently by different people.', ex:'A professor\'s feedback can be construed as harsh criticism or helpful guidance.'},
+  {unit:'unit1', term:'Schema', def:'A cognitive framework or mental package that organizes and interprets information about a category of people, objects, or situations.', ex:'A "first date" schema includes expectations about dinner, conversation, and awkwardness.'},
+  {unit:'unit1', term:'Automatic Process', def:'A mental operation that occurs quickly, effortlessly, and without conscious awareness — System 1 thinking.', ex:'Automatically feeling fear when a car swerves toward you.'},
+  {unit:'unit1', term:'Controlled Process', def:'A mental operation that is slow, deliberate, effortful, and conscious — System 2 thinking.', ex:'Carefully thinking through the pros and cons of a major decision.'},
+  {unit:'unit1', term:'Hindsight Bias', def:'The tendency, after learning an outcome, to believe one would have predicted it in advance — "I knew it all along." Makes social psychology seem like common sense.', ex:'After learning a movie flopped, thinking "I knew it wouldn\'t be popular."'},
+  {unit:'unit1', term:'Five Themes of Social Psychology', def:'(1) Situations powerfully shape behavior. (2) Construals matter. (3) Automatic vs. controlled processing. (4) Cultural/gender differences. (5) Basic and applied science are interconnected.', ex:'Milgram illustrates theme 1; BTAE vs. Japanese modesty illustrates theme 4.'},
+  {unit:'unit1', term:'WWII & Social Psychology', def:'WWII was a pivotal catalyst — raised urgent questions about obedience to authority, propaganda, and prejudice, driving research by Milgram, Adorno, and others.', ex:'Milgram\'s obedience studies were directly inspired by questions about the Holocaust.'},
+  {unit:'unit1', term:'Universals vs. Cultural Variation', def:'Some social behaviors appear across all human cultures (universals, e.g., basic facial expressions), while others vary substantially (e.g., individualism vs. collectivism).', ex:'The emotion of disgust is universal; what triggers disgust varies by culture.'},
+  // UNIT 2
+  {unit:'unit2', term:'Correlational Research', def:'Measures two+ variables to see if they\'re related. CANNOT establish causation. Three interpretations: A→B, B→A, or third variable → both.', ex:'Correlation between TV violence and aggression does not tell us which causes which.'},
+  {unit:'unit2', term:'Experimental Research', def:'Randomly assigns participants to conditions, manipulates an IV, measures a DV. Can establish causation.', ex:'Randomly assigning participants to violent vs. non-violent video games, then measuring aggression.'},
+  {unit:'unit2', term:'Independent Variable (IV)', def:'The variable that is manipulated by the researcher — the hypothesized cause.', ex:'In a study on mood and helping, the IV is induced mood (happy vs. sad).'},
+  {unit:'unit2', term:'Dependent Variable (DV)', def:'The variable that is measured — the hypothesized effect. It "depends on" the IV.', ex:'Amount of helping behavior.'},
+  {unit:'unit2', term:'Experimental vs. Control Condition', def:'The experimental condition receives the treatment/manipulation. The control condition serves as the baseline — receiving no treatment or a neutral condition. Comparison between them isolates the IV\'s effect.', ex:'Experimental: violent video game. Control: neutral video game. Both play for the same time.'},
+  {unit:'unit2', term:'Random Assignment', def:'Every participant has an equal chance of being in any condition. Controls for pre-existing differences. The hallmark of a true experiment; what allows causal conclusions.', ex:'Flipping a coin to assign each participant to a condition.'},
+  {unit:'unit2', term:'Self-Selection', def:'Participants choose their own level of the variable. A problem in correlational research because the groups may differ in many unmeasured ways.', ex:'People who choose to exercise may differ in motivation, health, and many other ways from those who don\'t.'},
+  {unit:'unit2', term:'Third Variable Problem', def:'An unmeasured variable that causally influences both measured variables, producing a spurious correlation.', ex:'Ice cream sales and drowning rates correlate — both caused by hot weather.'},
+  {unit:'unit2', term:'Internal Validity', def:'Confidence that only the IV caused changes in the DV. Improved by: random assignment, control conditions, blinding, standardized procedures.', ex:'A confound (e.g., experimenter bias) threatens internal validity.'},
+  {unit:'unit2', term:'External Validity', def:'Degree to which findings generalize to real-world situations and people beyond the sample. Improved by: field experiments, diverse samples, replication across settings.', ex:'A highly artificial lab task may lack external validity.'},
+  {unit:'unit2', term:'The 8 Evaluation Criteria', def:'(1) Internal validity, (2) External validity, (3) Construct validity, (4) Statistical validity, (5) Reliability, (6) Replication, (7) Effect size, (8) Ethical standards.', ex:'A study can be internally valid but fail on replication (e.g., small N, p-hacked).'},
+  {unit:'unit2', term:'Why Studies Fail to Replicate', def:'Small sample sizes, publication bias (file drawer problem), p-hacking, HARKing (hypothesizing after results known), demand characteristics, experimenter bias, situational specificity.', ex:'Many classic social psych findings (e.g., ego depletion) have failed large-scale replications.'},
+  {unit:'unit2', term:'Main Effect', def:'The overall effect of one independent variable on the DV, averaging across levels of other variables. Seen in a graph as a difference in average height across levels of that IV.', ex:'A main effect of caffeine: people who took caffeine scored higher on average than those who didn\'t.'},
+  {unit:'unit2', term:'Interaction Effect', def:'When the effect of one IV on the DV depends on the level of another IV. In a graph, non-parallel lines indicate an interaction.', ex:'Caffeine helps performance only under high stress — that\'s an interaction between caffeine and stress.'},
+  {unit:'unit2', term:'Group Differences ≠ Individual Prediction', def:'Even when two groups differ on average, distributions overlap enormously. You cannot predict any individual\'s score from their group membership alone.', ex:'Men are taller on average than women, but many women are taller than many men.'},
+  {unit:'unit2', term:'Field Experiment', def:'Conducted in a natural, real-world setting — high external validity. Participants typically unaware they\'re in a study.', ex:'Dropping a wallet and observing who returns it.'},
+  {unit:'unit2', term:'Natural Experiment', def:'Takes advantage of naturally occurring events that approximate random assignment, enabling causal inference.', ex:'Studying the effect of lottery wins on well-being.'},
+  {unit:'unit2', term:'Longitudinal Study', def:'Data collected from the same participants at multiple points in time. Can rule out reverse causation; cannot rule out third variables.', ex:'Tracking children from age 5 to 18 to study aggression development.'},
+  {unit:'unit2', term:'Statistical Significance (p < .05)', def:'The probability that a result this extreme could occur by chance if the null hypothesis were true is less than 5%. Does NOT indicate effect size or practical importance.', ex:'p = .03 means only a 3% chance of this result under the null hypothesis.'},
+  {unit:'unit2', term:'Demand Characteristics', def:'Cues in an experiment that suggest how participants should behave. A threat to internal validity. Minimized by double-blind designs.', ex:'Participants guess the study\'s hypothesis and act accordingly.'},
+  {unit:'unit2', term:'Basic vs. Applied Science', def:'Basic = fundamental knowledge for its own sake. Applied = knowledge applied to real problems. They feed each other.', ex:'Basic research on persuasion → applied public health campaigns.'},
+  {unit:'unit2', term:'Reliability', def:'The consistency of a measure across time (test-retest reliability) or across different items measuring the same thing (internal consistency).', ex:'A reliable scale gives approximately the same score today and next week.'},
+  {unit:'unit2', term:'Measurement Validity', def:'The degree to which a measure actually measures what it claims to measure. Evidence: does the measure predict what it theoretically should?', ex:'An "empathy" scale has measurement validity if it predicts prosocial behavior.'},
+  {unit:'unit2', term:'Selection Bias', def:'A threat to internal validity when participants in different conditions differ systematically in ways other than the IV, due to non-random assignment.', ex:'If only highly motivated people volunteer for the experimental group, any effect could be due to motivation, not the treatment.'},
+  {unit:'unit2', term:'Demand Characteristics', def:'Cues in an experiment that suggest to participants how they should behave. A threat to internal validity; minimized by double-blind designs.', ex:'Participants guessing the study\'s hypothesis and acting accordingly.'},
+  {unit:'unit2', term:'Replication', def:'Reproducing a study to determine if the same results are obtained. A cornerstone of scientific validity. A finding that only occurs in one lab may not be genuine.', ex:'Many classic social psych findings have failed large-scale replication attempts.'},
+  {unit:'unit2', term:'Effect Size', def:'How large or practically meaningful an effect is. Statistical significance does NOT equal a large effect. A tiny effect can be statistically significant with a large enough sample.', ex:'A drug that reduces blood pressure by 1 point may be statistically significant but clinically meaningless.'},
+  {unit:'unit2', term:'Negative Correlation', def:'As one variable increases, the other decreases. Represented by a negative correlation coefficient (e.g., r = –.60). Does not imply causation.', ex:'More hours of TV watched negatively correlates with GPA — but we can\'t conclude TV causes lower grades.'},
+  // UNIT 3
+  {unit:'unit3', term:'Self-Concept', def:'The totality of beliefs, feelings, and perceptions one holds about oneself. Fundamentally social — forged through interactions with others.', ex:'"I am hardworking, funny, and a loyal friend."'},
+  {unit:'unit3', term:'Self-Schema', def:'Cognitive structures representing beliefs/feelings about oneself in specific domains. Guide attention and processing of self-relevant information.', ex:'An "athlete" self-schema makes athletic information quickly accessible.'},
+  {unit:'unit3', term:'Working Self-Concept', def:'The subset of self-knowledge activated in a given situation. The self shifts across contexts.', ex:'"Student" self is active in class; "friend" self is active at a party.'},
+  {unit:'unit3', term:'Distinctiveness Hypothesis', def:'Attributes that make a person distinctive in a social context become more self-defining. McGuire et al.: minority children more likely to mention ethnicity.', ex:'The only woman in an engineering room is more likely to list gender as part of her self-description.'},
+  {unit:'unit3', term:'Social Comparison Theory (Festinger)', def:'Without objective standards, people compare themselves to relevant others. Upward comparison → motivate or deflate. Downward comparison → boosts self-esteem.', ex:'Comparing your exam score to classmates\' scores.'},
+  {unit:'unit3', term:'Markus & Kitayama (1991)', def:'Independent self-construal (Western): autonomous, trait-based, ego-focused emotions. Interdependent self-construal (East Asian): relational, role-based, other-focused emotions. Implications: different patterns of self-esteem, self-enhancement, and motivation.', ex:'Americans describe themselves with traits ("I am ambitious"); Japanese describe roles ("I am serious at work").'},
+  {unit:'unit3', term:'Reflected Self-Appraisals', def:'A person\'s beliefs about how others perceive them. These shape the self-concept — Cooley\'s "looking-glass self."', ex:'Believing that your friends think you\'re funny makes "funny" part of your self-concept.'},
+  {unit:'unit3', term:'Social Identity', def:'Aspects of a person\'s self-concept derived from memberships in social groups. When salient, leads to self-stereotyping.', ex:'Group memberships like "Berkeley student," "Asian-American," or "soccer player."'},
+  {unit:'unit3', term:'Self-Stereotyping', def:'The tendency to view oneself through the lens of traits and norms associated with one\'s social group when that group identity is salient.', ex:'When your gender becomes salient, you may describe yourself using gender-stereotypic traits.'},
+  {unit:'unit3', term:'Trait Self-Esteem', def:'An enduring, relatively stable level of self-regard across time. Remains consistent even after individual setbacks.', ex:'A generally confident person maintains high trait self-esteem even after a bad exam.'},
+  {unit:'unit3', term:'State Self-Esteem', def:'Dynamic, momentary fluctuations in self-evaluation that track current moods and experiences of success, failure, acceptance, or rejection.', ex:'Your self-esteem dips after receiving a bad grade.'},
+  {unit:'unit3', term:'Dunning-Kruger Effect', def:'Incompetent individuals lack both the skill to perform well AND the meta-cognitive ability to recognize their own incompetence, leading to inflated self-assessments.', ex:'Students who score lowest on exams often think they performed the best.'},
+  {unit:'unit3', term:'Actual Self', def:'The self that a person believes they currently are — their present self-view.', ex:'"I am currently moderately fit."'},
+  {unit:'unit3', term:'Ideal Self', def:'The self that embodies one\'s wishes, aspirations, and goals — what a person would ideally like to be.', ex:'"I want to be a healthy, fit person."'},
+  {unit:'unit3', term:'Ought Self', def:'The self associated with duties, obligations, and responsibilities — what a person believes they should be.', ex:'"I should be a good student and attend all my classes."'},
+  {unit:'unit3', term:'Self-Regulation', def:'Processes by which people initiate, maintain, and modify behavior in pursuit of goals — including resisting short-term temptations for long-term rewards.', ex:'Resisting dessert when dieting; studying instead of scrolling social media.'},
+  {unit:'unit3', term:'Construal Level Theory & Self-Control', def:'Abstract construals keep long-term goals in focus → better self-control. Concrete construals emphasize immediate sensory details → undermine self-control.', ex:'Thinking of eating as "being healthy" (abstract) helps resist cookies more than thinking of "chewing food" (concrete).'},
+  {unit:'unit3', term:'Face (Goffman)', def:'The image or identity a person wants others to accept and maintain in social interactions. Social life involves "face work" — managing this public image.', ex:'Being embarrassed when you trip in public represents a threat to face.'},
+  {unit:'unit3', term:'Self-Monitoring', def:'The tendency to regulate behavior based on situational cues and others\' reactions. High self-monitors adapt behavior to context. Low self-monitors are guided by internal states regardless of context.', ex:'A high self-monitor acts very differently at work vs. with close friends.'},
+  {unit:'unit3', term:'Independent Self-Construal', def:'Self as a distinct, autonomous entity with attributes apart from relationships. Emphasis on uniqueness and personal goals. Common in Western cultures.', ex:'"I am ambitious, creative, and independent."'},
+  {unit:'unit3', term:'Interdependent Self-Construal', def:'Self as relational, embedded in social context. Self-worth from harmonious relationships and meeting obligations. Common in East Asian, Latin American cultures.', ex:'"I am my mother\'s daughter and a responsible student."'},
+  {unit:'unit3', term:'Cultural Differences in Self-Esteem', def:'Heine et al.: North Americans show the better-than-average effect; Japanese show no such self-enhancement and may rate themselves below average. Positive illusions are culturally specific.', ex:'Western self-enhancement is an artifact of independent self-construal, not a universal human motive.'},
+  {unit:'unit3', term:'Sociometer Hypothesis (Leary)', def:'Self-esteem is an internal gauge of social inclusion/belonging — it monitors how well we are doing socially.', ex:'Self-esteem drops when we feel rejected or excluded from a group.'},
+  {unit:'unit3', term:'Contingencies of Self-Worth (Crocker)', def:'Self-esteem rises and falls with successes/failures in personally important domains. High contingency → larger swings.', ex:'A student whose self-esteem is highly contingent on grades experiences bigger ups and downs after exam results.'},
+  {unit:'unit3', term:'Self-Complexity (Linville)', def:'Many distinct self-aspects buffer against emotional extremity after setbacks. Low complexity → greater emotional swings.', ex:'A student who is also an athlete, musician, and friend: a bad exam doesn\'t devastate their whole identity.'},
+  {unit:'unit3', term:'Positive Illusions & BTAE', def:'Most people rate themselves above average on positive traits — statistically impossible. Benefits: well-being, resilience. Drawbacks: overconfidence, poor decisions. Less common in interdependent cultures.', ex:'Most drivers believe they are above average in skill.'},
+  {unit:'unit3', term:'Self-Enhancement', def:'The motivation to view and present oneself favorably. Applies to memory, interpretation, and attribution.', ex:'Attributing an A to intelligence; attributing a D to an unfair exam.'},
+  {unit:'unit3', term:'Self-Verification', def:'The motivation to seek feedback that confirms existing self-views — even negative ones. Provides stability and predictability.', ex:'A person with low self-esteem may seek partners who see them negatively.'},
+  {unit:'unit3', term:'Self-Affirmation Theory (Steele)', def:'After a self-threat, affirming a valued but unrelated aspect of the self restores overall self-integrity.', ex:'After a bad exam grade (academic threat), reminding yourself that you\'re a great friend (unrelated domain).'},
+  {unit:'unit3', term:'Self-Evaluation Maintenance (SEM)', def:'Our self-evaluations are affected by close others\' performances. If domain is self-relevant: threat. If domain is irrelevant: bask in reflected glory.', ex:'A musician friend\'s success hurts you if you value music; it\'s irrelevant if you don\'t.'},
+  {unit:'unit3', term:'Self-Discrepancy Theory (Higgins)', def:'Actual vs. Ideal self gap → dejection-related emotions (sadness, disappointment). Actual vs. Ought self gap → agitation-related emotions (guilt, anxiety).', ex:'Not achieving your dream of being a doctor → actual/ideal gap → dejection.'},
+  {unit:'unit3', term:'Promotion Focus', def:'Orientation toward ideal-self standards; approach-based; seeking positive outcomes. Associated with independent cultures and men.', ex:'Focusing on how to WIN the race rather than how to avoid losing it.'},
+  {unit:'unit3', term:'Prevention Focus', def:'Orientation toward ought-self standards; avoidance-based; preventing negative outcomes. Associated with interdependent cultures.', ex:'Focusing on how to avoid making mistakes rather than achieving peak performance.'},
+  {unit:'unit3', term:'Implementation Intentions', def:'Specific "if-then" plans: "If X situation, then I will do Y." More effective than general intentions — enable automatic execution of goal-directed behavior.', ex:'"If I sit down after dinner, then I will open my textbook."'},
+  {unit:'unit3', term:'Self-Handicapping', def:'Engaging in self-defeating behavior before performance to create an external excuse if failure occurs. Protects ability attribution. ≠ self-fulfilling prophecy.', ex:'Partying the night before an exam so you can blame failure on not trying.'},
+  {unit:'unit3', term:'Self-Fulfilling Prophecy vs. Self-Handicapping', def:'SFP: A belief shapes behavior toward another, causing the predicted outcome. Other-directed, often unconscious. Self-handicapping: Creating an excuse before one\'s own performance. Self-directed, deliberate.', ex:'SFP: Teacher expects student to do well, gives them more attention → student excels. SH: Don\'t study → can blame grade on lack of effort.'},
+  {unit:'unit3', term:'Koo et al. (2023) — Overview', def:'Rich individuals who experienced upward social mobility (became rich) showed more empathy toward the poor, more external attributions for poverty, and more support for redistribution — mediated by perceiving mobility as difficult.', ex:'Study 2: among rich participants, upward mobility experience predicted redistribution support via perceived difficulty of mobility.'},
+  {unit:'unit3', term:'Koo et al. — Generating Hypotheses', def:'Based on Koo et al., you might predict: (1) Narratives of mobility struggle could shift born-rich attitudes; (2) Effect is moderated by how recent/salient the mobility experience is; (3) Similar effects may occur for other forms of privilege and hardship.', ex:'Test: Randomly assign born-rich participants to read mobility struggle narratives → measure attribution changes.'},
+  // UNIT 4
+  {unit:'unit4', term:'Social Cognition', def:'How people perceive, remember, and interpret information about themselves and others — focused on systematic errors, biases, and shortcuts.', ex:'Studying how we form first impressions or explain others\' behavior.'},
+  {unit:'unit4', term:'Cognitive Miser', def:'People use minimal cognitive effort — relying on heuristics and schemas rather than full analysis. Normally adaptive but can cause systematic errors.', ex:'Judging a politician\'s competence by their appearance rather than policies.'},
+  {unit:'unit4', term:'Gorilla Video (Simons & Chabris)', def:'Inattentional blindness: people counting passes miss a person in a gorilla suit. Demonstrates top-down attentional filtering. Supports the idea that focused attention prevents noticing incongruent stimuli — related to the FAE (we miss situational factors when focused on the person).', ex:'Used in lecture to demonstrate perceptual and attentional biases in everyday judgment.'},
+  {unit:'unit4', term:'Four Ways Schemas Affect Judgment', def:'(1) Attention: notice schema-consistent info. (2) Memory: remember schema-consistent info better. (3) Construal: interpret ambiguity in schema-consistent ways. (4) Behavior: schemas can create self-fulfilling prophecies.', ex:'Told a person is "hostile," you notice and remember more "hostile" behaviors.'},
+  {unit:'unit4', term:'Priming', def:'Exposure to a stimulus activates a related schema, making it more accessible for subsequent judgments — often without awareness.', ex:'Bargh et al.: words related to "old age" → people walk more slowly afterward.'},
+  {unit:'unit4', term:'Availability Heuristic', def:'Judge frequency/probability by ease of recall. Overestimates memorable/dramatic events; underestimates mundane ones.', ex:'Overestimating plane crash risk because crashes are highly publicized.'},
+  {unit:'unit4', term:'Representativeness Heuristic', def:'Judge probability by similarity to a prototype — neglects base-rate information.', ex:'"Tom is quiet and likes puzzles → must be a computer scientist" (ignores how many CS majors vs. others).'},
+  {unit:'unit4', term:'Anchoring & Adjustment Heuristic', def:'Start from an initial value (anchor) and adjust insufficiently, leaving estimates biased toward the anchor.', ex:'Salary negotiations: start with a high anchor → final offer stays closer to that anchor.'},
+  {unit:'unit4', term:'Base-Rate Information', def:'Statistical information about frequency in a population. Often neglected when vivid individuating information is available.', ex:'Knowing that only 1 in 1,000 people have a rare disease should heavily influence probability estimates.'},
+  {unit:'unit4', term:'Illusory Correlation', def:'Perceiving a relationship between two variables that doesn\'t exist, or overestimating a real relationship. Driven by availability + representativeness. Feeds stereotypes.', ex:'Believing a group commits more crime because dramatic incidents are more memorable.'},
+  {unit:'unit4', term:'Fluency', def:'The subjective ease of processing. Fluent stimuli judged as more valid, famous, accurate. Disfluency triggers more careful, analytical thought.', ex:'Rhyming statements judged as more true: "Woes unite foes" > "Woes unite enemies."'},
+  {unit:'unit4', term:'Snap Judgment', def:'Rapid trait inferences from very brief observations (thin slices) of appearance or behavior. Form in milliseconds and can be surprisingly predictive of real-world outcomes.', ex:'Todorov & Willis (2006): competence judgments from 100ms face exposures predicted election outcomes.'},
+  {unit:'unit4', term:'Top-Down Processing', def:'Theory-driven mental processing in which preexisting knowledge, schemas, and expectations guide interpretation of new incoming information.', ex:'Seeing a person in scrubs and assuming they are a nurse.'},
+  {unit:'unit4', term:'Bottom-Up Processing', def:'Data-driven mental processing based on actual incoming stimuli from the environment, without relying heavily on preexisting expectations.', ex:'Reading a new word character by character rather than recognizing it instantly.'},
+  {unit:'unit4', term:'Chronic Accessibility', def:'A schema that is frequently activated becomes habitually accessible and is applied readily to new situations, even without a direct prime.', ex:'People chronically concerned with status notice hierarchy in almost every situation.'},
+  {unit:'unit4', term:'Subliminal Priming', def:'Priming that occurs below the threshold of conscious awareness — stimuli presented too briefly to be consciously perceived still influence subsequent judgments and behavior.', ex:'Subliminally presented words can influence gambling decisions without awareness.'},
+  {unit:'unit4', term:'Attribution', def:'The process of explaining the causes of behaviors and events — our own and others\'. Made along multiple dimensions: internal/external, stable/unstable, controllable/uncontrollable.', ex:'Explaining why you failed an exam: internal ("I didn\'t study") vs. external ("the test was unfair").'},
+  {unit:'unit4', term:'Three Dimensions of Attribution (Weiner)', def:'(1) Locus: internal vs. external. (2) Stability: stable vs. unstable. (3) Controllability: controllable vs. uncontrollable. These dimensions predict emotions and behavior following outcomes.', ex:'"I failed because I\'m stupid" = internal, stable, uncontrollable → hopelessness.'},
+  {unit:'unit4', term:'Consensus (Kelley)', def:'Whether most other people behave the same way toward the same stimulus. High consensus → more situational attribution.', ex:'If everyone in the class finds the professor boring, that\'s high consensus.'},
+  {unit:'unit4', term:'Distinctiveness (Kelley)', def:'Whether the actor\'s behavior is unique to this particular stimulus or occurs across many stimuli. High distinctiveness → more situational attribution.', ex:'If a student only falls asleep in this one class, that\'s high distinctiveness.'},
+  {unit:'unit4', term:'Consistency (Kelley)', def:'Whether the actor behaves the same way toward this stimulus across time. High consistency + low consensus + low distinctiveness → dispositional attribution.', ex:'If a student always falls asleep in any class, that\'s high consistency.'},
+  {unit:'unit4', term:'Emotional Amplification', def:'An increase in emotional intensity proportional to how easy it is to imagine an event not having happened. The closer the near-miss, the stronger the feeling.', ex:'Missing a flight by one minute feels much worse than missing it by an hour.'},
+  {unit:'unit4', term:'Perceptual Salience', def:'People (actors) tend to "engulf the field" perceptually — they stand out more than background situational factors. This salience leads observers to attribute behavior to the person (FAE).', ex:'In an interview, the candidate\'s words are salient; the pressure of the interview context is less salient.'},
+  {unit:'unit4', term:'Growth Mindset (Dweck)', def:'The belief that abilities and intelligence can be developed through effort and learning. Leads to greater persistence. Contrasts with a fixed mindset — abilities are innate and unchangeable.', ex:'After failing, a growth mindset person thinks "I need to try a different approach."'},
+  {unit:'unit4', term:'Optimistic Attributional Style', def:'Attribute bad events to external, unstable, specific causes; good events to internal, stable, global causes. Associated with resilience, positive affect, and physical health.', ex:'"I failed because this was an unusually hard test" (external, unstable, specific) — optimistic.'},
+  {unit:'unit4', term:'Pessimistic Attributional Style', def:'Attribute bad events to internal, stable, global causes; good events to external, unstable, specific causes. Associated with depression, helplessness, and poor health outcomes.', ex:'"I failed because I am stupid" (internal, stable, global) — pessimistic.'},
+  {unit:'unit4', term:'Confirmation Bias', def:'Tendency to seek, interpret, and remember information that confirms preexisting beliefs.', ex:'Testing "do plants need lots of water?" by only giving them lots of water and seeing what happens.'},
+  {unit:'unit4', term:'Primacy Effect', def:'First information sets an interpretive frame for all subsequent information, giving it disproportionate influence.', ex:'A strong positive first impression makes later neutral behavior seem more positive.'},
+  {unit:'unit4', term:'Recency Effect', def:'Information presented last is most available in memory at time of judgment — disproportionate influence when judgment follows immediately.', ex:'The last thing a politician says before Election Day may matter most.'},
+  {unit:'unit4', term:'Framing Effect', def:'The way information is presented influences judgment without changing its objective content. Spin framing: deliberate language choices to highlight certain aspects.', ex:'"95% fat free" vs. "5% fat" produce different evaluations of the same product.'},
+  {unit:'unit4', term:'Construal Level Theory', def:'Psychologically distant events → abstract construal (why). Near events → concrete construal (how). Affects planning, self-control, motivation.', ex:'A class next year sounds exciting (abstract); the same class this week sounds stressful (concrete).'},
+  {unit:'unit4', term:'Planning Fallacy', def:'Systematic underestimation of task completion time because of abstract, optimistic future construals. Fix: think concretely about past similar experiences.', ex:'Students consistently believe they\'ll finish papers sooner than they actually do.'},
+  {unit:'unit4', term:'Pluralistic Ignorance', def:'Everyone privately rejects a norm but publicly conforms because each assumes others endorse it. Consequences: no one speaks up, bystander non-intervention, tolerance of harmful group norms.', ex:'No students raise their hands to ask questions because each assumes others understand — but most are confused.'},
+  {unit:'unit4', term:'Kelley\'s Covariation Model', def:'Uses Consensus, Distinctiveness, and Consistency to determine whether to make a situational or dispositional attribution. High C+D+C = situational. Low C+D + High consistency = dispositional.', ex:'Everyone laughs at the comedian (high consensus), only at her (high distinctiveness), always (high consistency) → situational (she\'s funny).'},
+  {unit:'unit4', term:'Discounting Principle', def:'When multiple plausible causes exist for a behavior, confidence in any single cause is reduced.', ex:'Someone being nice at a job interview — could be character OR situational demand to impress → uncertain which.'},
+  {unit:'unit4', term:'Augmentation Principle', def:'If a behavior occurs despite strong inhibitory forces, assign greater causal weight to the facilitating cause.', ex:'Publicly disagreeing with your boss — despite social cost — signals genuine belief.'},
+  {unit:'unit4', term:'Counterfactual Thinking', def:'"What if" thinking. The easier it is to imagine an alternative, the stronger the emotional reaction. Supports emotional amplification.', ex:'Silver medalists ("if only I had trained harder") feel worse than bronze medalists.'},
+  {unit:'unit4', term:'Fundamental Attribution Error (FAE)', def:'Overattribute others\' behavior to dispositional factors; underweight situational forces. Ross et al. (1977) quiz game study: questioners rated as more intelligent, ignoring their situational advantage.', ex:'"She\'s a genius" — but she was just in the questioner role.'},
+  {unit:'unit4', term:'Just-World Hypothesis', def:'Belief that the world is fair — people get what they deserve. Motivates dispositional attributions for negative outcomes: if bad things happen to someone, they must have caused it.', ex:'Blaming assault victims for "putting themselves in danger."'},
+  {unit:'unit4', term:'Actor-Observer Bias', def:'As actors: situational attributions for own behavior (we see our constraints). As observers: dispositional attributions for others\' behavior (we only see their actions).', ex:'"I was rude because I was stressed" (actor) vs. "She\'s a rude person" (observer).'},
+  {unit:'unit4', term:'Self-Serving Attributional Bias', def:'Attribute successes to internal causes (ability, effort); failures to external causes (bad luck, unfair test). Protects self-esteem.', ex:'A+ on exam: "I\'m brilliant." F on exam: "The professor is terrible."'},
+  {unit:'unit4', term:'Culture & the FAE', def:'Masuda & Nisbett (2001): Japanese participants attended more to background/context in scenes; Americans focused on focal objects. Interdependent cultures are less prone to the FAE because they process context more holistically.', ex:'Americans focus on the fish; Japanese participants describe the background and context.'},
+  {unit:'unit4', term:'Why Attribution Matters in Real Life', def:'Criminal justice: dispositional attributions → harsher sentences. Health: stable internal attributions → helplessness. Poverty: external attributions → support for redistribution. Academic: growth mindset attributions → persistence.', ex:'FAE in criminal sentencing: focusing on the offender\'s character rather than circumstances can lead to unjust outcomes.'},
+  {unit:'unit4', term:'Attributional Styles', def:'Optimistic: external/unstable/specific for bad events; internal/stable/global for good. Pessimistic: opposite pattern. Pessimistic style predicts depression, learned helplessness, poor health.', ex:'"I failed because this test was unusually hard" (optimistic) vs. "I failed because I\'m stupid" (pessimistic).'},
+];
+
+// ═══════════════════ FLASHCARD LOGIC ═══════════════════
+let filteredCards = [...allCards];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function initFlashcards() { filterFlashcards(); }
+
+function filterFlashcards() {
+  const filter = document.getElementById('fc-filter').value;
+  filteredCards = filter === 'all' ? [...allCards] : allCards.filter(c => c.unit === filter);
+  fcIndex = 0; fcFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = filteredCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]];
+  }
+  fcIndex = 0; fcFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderCard();
+}
+
+function renderCard() {
+  if (!filteredCards.length) return;
+  const card = filteredCards[fcIndex];
+  const unitNames = {unit1:'Unit 1 · What Is Social Psychology?', unit2:'Unit 2 · Research Methods', unit3:'Unit 3 · The Social Self', unit4:'Unit 4 · Social Cognition'};
+  document.getElementById('fc-cat').textContent = unitNames[card.unit] || card.unit;
+  document.getElementById('fc-term').textContent = card.term;
+  document.getElementById('fc-def').textContent = card.def;
+  document.getElementById('fc-ex').textContent = card.ex || '';
+  document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${filteredCards.length}`;
+  document.getElementById('fc-bar').style.width = ((fcIndex + 1) / filteredCards.length * 100).toFixed(0) + '%';
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
+}
+function nextCard() { fcIndex = (fcIndex + 1) % filteredCards.length; fcFlipped = false; document.getElementById('flashcard').classList.remove('flipped'); renderCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length; fcFlipped = false; document.getElementById('flashcard').classList.remove('flipped'); renderCard(); }
+
+// ═══════════════════ QUIZ DATA ═══════════════════
+const allQuestions = [
+  // UNIT 1
+  {unit:'unit1', q:'How does social psychology BEST define its subject matter?', opts:['The study of group dynamics and intergroup relations','The scientific study of the feelings, thoughts, and behaviors of individuals in social situations','The study of personality traits and their biological origins','The study of how societies develop over time'], ans:1, exp:'Social psychology focuses on how individuals are influenced by social context — their feelings, thoughts, and behaviors in social situations.'},
+  {unit:'unit1', q:'The term "situationism" in social psychology refers to which of the following?', opts:['The belief that behavior is caused primarily by internal personality traits','The idea that behavior is primarily shaped by external situational forces','The conviction that all behavior is genetically determined','The practice of conducting research in naturalistic settings'], ans:1, exp:'Situationism holds that external circumstances — not internal dispositions — are the primary drivers of behavior.'},
+  {unit:'unit1', q:'Which of the following is the BEST example of a construal?', opts:['A researcher assigns participants to experimental conditions','Two people experience the same event but interpret it very differently','A psychologist measures the correlation between two variables','A participant answers questions about their personality traits'], ans:1, exp:'Construal refers to the subjective interpretation of situations. The same objective event can be perceived very differently by different people.'},
+  {unit:'unit1', q:'A student says "I knew social pressure would make people conform." This reaction BEST illustrates:', opts:['Construal','Situationism','Hindsight bias','The availability heuristic'], ans:2, exp:'Hindsight bias is the "I knew it all along" feeling after learning an outcome. It makes social psychological findings seem obvious in retrospect.'},
+  {unit:'unit1', q:'Which of the following BEST describes "automatic processes"?', opts:['Slow, deliberate, effortful, and conscious thought','Fast, intuitive, effortless, and largely unconscious processes','Analytical reasoning requiring sustained attention','Processes that occur only under high cognitive load'], ans:1, exp:'Automatic processes are System 1: rapid, intuitive, and unconscious. They contrast with controlled (System 2) processes.'},
+  {unit:'unit1', q:'World War II had a significant impact on social psychology because it:', opts:['Led to the development of personality assessment tools','Prompted research on obedience, prejudice, propaganda, and attitude change','Established the field of cognitive psychology','Created the first university programs in social psychology'], ans:1, exp:'WWII raised urgent questions about obedience to authority, prejudice, and propaganda, driving foundational social psychology research.'},
+  // UNIT 2
+  {unit:'unit2', q:'What is the primary reason why correlational research CANNOT establish causation?', opts:['Correlational studies only measure one variable','Participants are not randomly assigned, so alternative explanations (third variables, reverse causation) cannot be ruled out','Correlational research cannot collect self-report data','Sample sizes in correlational research are too small'], ans:1, exp:'Without random assignment, we cannot rule out self-selection, third variables, or reverse causation.'},
+  {unit:'unit2', q:'In a study, participants are randomly assigned to violent vs. non-violent movies, then aggression is measured. The DEPENDENT variable is:', opts:['The type of movie watched','The level of aggression measured after the movie','The age or gender of participants','The length of the movie'], ans:1, exp:'The DV is the variable that is measured — it "depends" on the IV. Aggression is measured; movie type is manipulated.'},
+  {unit:'unit2', q:'Random assignment in an experiment serves to:', opts:['Ensure the sample represents the broader population','Control for individual differences that could otherwise confound results','Eliminate demand characteristics','Increase external validity of findings'], ans:1, exp:'Random assignment distributes individual differences equally across conditions, so observed differences in the DV can be attributed to the IV.'},
+  {unit:'unit2', q:'Which research design BEST allows a researcher to establish that Variable A CAUSES Variable B?', opts:['Correlational study with a large sample','Longitudinal study measuring A and B over 10 years','Experiment with random assignment to different levels of A','Case study with detailed qualitative analysis'], ans:2, exp:'Only a true experiment with random assignment allows confident causal inference.'},
+  {unit:'unit2', q:'A study is "internally valid" means:', opts:['Its findings generalize well to real-world populations','Only the manipulated IV could plausibly explain the results','The measures used are reliable and consistent','The sample is representative of the target population'], ans:1, exp:'Internal validity means we are confident the IV — and not some other factor — caused the observed change in the DV.'},
+  {unit:'unit2', q:'Which of the following is listed among the EIGHT evaluation criteria for research?', opts:['Sample diversity','Effect size','Replication AND effect size','Participant motivation'], ans:2, exp:'The eight criteria include: internal validity, external validity, construct validity, statistical validity, reliability, replication, effect size, and ethical standards.'},
+  {unit:'unit2', q:'A journal preferentially publishes studies with significant results, leaving null findings unpublished. This BEST illustrates:', opts:['HARKing','The file drawer problem / publication bias','Demand characteristics','Selection bias'], ans:1, exp:'Publication bias (the file drawer problem) means the published literature over-represents significant findings — a major reason results fail to replicate.'},
+  {unit:'unit2', q:'A researcher runs 20 different analyses on the same data and reports only the one that is significant. This BEST illustrates:', opts:['HARKing','P-hacking / researcher degrees of freedom','Demand characteristics','A natural experiment'], ans:1, exp:'P-hacking involves running many analyses and only reporting significant ones, inflating the false positive rate.'},
+  {unit:'unit2', q:'In a bar chart comparing two groups across two conditions, the bars are the SAME height difference in both conditions. This means:', opts:['There is an interaction effect','There is a main effect only — no interaction (lines would be parallel)','There is no main effect and no interaction','There is only an interaction effect, no main effect'], ans:1, exp:'When bars rise/fall by the same amount in both conditions, the effect of one variable does not depend on the other — main effect only, no interaction.'},
+  {unit:'unit2', q:'Even if men are on average taller than women, why CAN\'T you predict whether a specific individual is male or female from their height?', opts:['The correlation between height and gender is negative','Distributions of height for men and women overlap enormously, so height is not a reliable individual predictor','Height is not actually correlated with gender','Statistical significance means individual prediction is possible'], ans:1, exp:'Group differences describe averages. Individual distributions overlap — you cannot reliably predict group membership from a single individual\'s score.'},
+  {unit:'unit2', q:'A field experiment differs from a laboratory experiment in that:', opts:['Field experiments use random assignment; laboratory experiments do not','Field experiments are conducted in natural settings and have higher external validity','Field experiments always have better internal validity','Field experiments cannot manipulate independent variables'], ans:1, exp:'Field experiments occur in natural settings, giving them higher external validity; they may sacrifice some experimental control.'},
+  // UNIT 3
+  {unit:'unit3', q:'The "working self-concept" refers to:', opts:['The most idealized version of the self','The particular subset of self-knowledge activated in a given situation','A person\'s enduring, stable sense of self across all contexts','The self-concept one presents on social media'], ans:1, exp:'The working self-concept is contextual — different self-aspects become salient in different situations.'},
+  {unit:'unit3', q:'According to the distinctiveness hypothesis, which student is most likely to mention gender when describing themselves?', opts:['A woman in a class that is 60% women','A man in a class that is 90% men','A woman who is the only woman in a predominantly male engineering class','A student whose gender matches the majority of their social circle'], ans:2, exp:'Distinctiveness hypothesis: attributes that make a person stand out in their immediate social context become more salient and self-defining.'},
+  {unit:'unit3', q:'Markus and Kitayama\'s model argues that people in interdependent cultures define the self primarily as:', opts:['Distinct and autonomous with unique traits','Relational and embedded in social context, defined by roles and relationships','More self-enhancing than those in independent cultures','Focused on personal achievement and standing out'], ans:1, exp:'Interdependent self-construal = relational, role-based, context-embedded. Contrasts with independent self-construal (autonomous, trait-based).'},
+  {unit:'unit3', q:'Cross-cultural research on the better-than-average effect (BTAE) finds that:', opts:['The BTAE is a universal feature of human psychology found equally across all cultures','Japanese participants show no self-enhancement and may rate themselves below average on positive traits','East Asian cultures show stronger BTAE than Western cultures due to collectivist pride','The BTAE is absent in cultures where self-report measures are not used'], ans:1, exp:'Heine et al.: the BTAE is NOT universal — Japanese participants show no self-enhancement, suggesting positive illusions are culturally specific to independent cultures.'},
+  {unit:'unit3', q:'The sociometer hypothesis (Leary) argues that self-esteem:', opts:['Is a fixed trait determined by childhood experiences','Functions as an internal gauge of social acceptance and belonging','Accurately reflects a person\'s true abilities and worth','Is most important in collectivistic cultures'], ans:1, exp:'Leary\'s sociometer hypothesis: self-esteem evolved as a monitoring system for social inclusion, alerting us when social bonds are threatened.'},
+  {unit:'unit3', q:'According to Higgins\'s self-discrepancy theory, feeling guilty and anxious about not calling your parents enough most likely reflects:', opts:['A discrepancy between the actual self and the ideal self','A discrepancy between the actual self and the ought self','A high level of trait self-esteem','A discrepancy between the working self-concept and the self-schema'], ans:1, exp:'Actual vs. ought self discrepancy (failing obligations) → agitation-related emotions: guilt, anxiety, fear.'},
+  {unit:'unit3', q:'Someone with a promotion focus is primarily motivated to:', opts:['Avoid making mistakes or failing to meet obligations','Attain positive outcomes and approach ideal-self standards','Maintain the status quo and prevent loss','Follow rules and duties to avoid punishment'], ans:1, exp:'Promotion focus is approach-oriented — focused on attaining ideal-self goals and positive outcomes. Contrasts with prevention focus (avoid failures, meet obligations).'},
+  {unit:'unit3', q:'Self-handicapping protects self-esteem by:', opts:['Ensuring the person will succeed by reducing performance pressure','Creating an external situational excuse available if performance is poor','Preventing others from evaluating the person\'s performance','Attributing success to effort rather than ability'], ans:1, exp:'Self-handicapping creates an obstacle → if failure occurs, it can be attributed to the obstacle (external), not to lack of ability (internal).'},
+  {unit:'unit3', q:'The Koo et al. (2023) study found that rich people who experienced upward social mobility (became rich) were MORE likely to:', opts:['Attribute poverty to personal laziness','Support policies limiting redistribution of wealth','Feel empathy toward the poor and attribute poverty to external circumstances','Perceive upward mobility as relatively easy'], ans:2, exp:'Koo et al.: the became-rich group showed more empathy, external attributions for poverty, and support for redistribution — mediated by perceiving mobility as harder.'},
+  {unit:'unit3', q:'Which scenario BEST demonstrates self-affirmation theory?', opts:['A student studies harder after a bad exam','After a bad grade, a student reminds herself she is a wonderful and caring friend','A student retakes the exam to demonstrate capability','A student blames the teacher for the bad grade'], ans:1, exp:'Self-affirmation: after a threat (bad grade), affirm a valued attribute in an UNRELATED domain (being a good friend) to restore overall self-integrity.'},
+  {unit:'unit3', q:'Which BEST illustrates an implementation intention?', opts:['"I plan to exercise more this semester"','"I will go to the gym at least three times per week"','"If it is Monday, Wednesday, or Friday after class, then I will go to the gym"','"Exercise is very important for my health"'], ans:2, exp:'Implementation intentions specify the exact situational cue ("if...") that triggers the goal behavior ("then..."), allowing automatic execution.'},
+  // UNIT 4
+  {unit:'unit4', q:'The "cognitive miser" concept in social psychology suggests that:', opts:['People are naturally selfish','People prefer mental shortcuts over effortful analysis','People are incapable of sophisticated reasoning','People avoid information that contradicts their beliefs'], ans:1, exp:'The cognitive miser metaphor captures our tendency to rely on heuristics and schemas to minimize cognitive effort — normally adaptive.'},
+  {unit:'unit4', q:'In lecture, the "gorilla video" was used to demonstrate:', opts:['The representativeness heuristic','Inattentional blindness and how focused attention filters out incongruent stimuli — supporting top-down processing and the FAE','That people are naturally poor at divided attention tasks','The primacy effect in visual processing'], ans:1, exp:'The gorilla video demonstrates inattentional blindness (we miss what we don\'t attend to) and top-down filtering — related to why we miss situational factors when focused on a person\'s behavior.'},
+  {unit:'unit4', q:'Which scenario BEST illustrates the availability heuristic?', opts:['Estimating rain probability by how often it has rained recently','Judging a quiet accountant as a librarian because he fits the stereotype','Overestimating plane crash risk because plane crashes are highly publicized','Judging a wine as better because it has a higher price tag'], ans:2, exp:'Availability: judge frequency/probability by ease of recall. Plane crashes are highly publicized → seem more common than they are.'},
+  {unit:'unit4', q:'Which scenario BEST illustrates the representativeness heuristic?', opts:['Estimating rain probability by how often it has rained recently','Judging that a quiet, book-loving accountant must be a librarian because he fits the librarian stereotype, ignoring base rates','Overestimating plane crash risk because crashes are in the news','Adjusting a salary estimate insufficiently from an initial anchor'], ans:1, exp:'Representativeness: categorize by similarity to prototype while ignoring base rates (far more accountants than librarians exist).'},
+  {unit:'unit4', q:'Base-rate information is MOST likely to be ignored when:', opts:['The base rate is provided in numerical form','Vivid, individuating information about a specific case is available','The base rate confirms initial intuitions','The person is highly analytical'], ans:1, exp:'When salient, concrete information about a specific case is available, people rely on representativeness and ignore population-level statistics.'},
+  {unit:'unit4', q:'An illusory correlation occurs when:', opts:['Two correlated variables are presumed to be causally related','People perceive a relationship between two variables that does not exist, or overestimate a real relationship','A confound creates a spurious correlation in an experiment','Two conditions show unexpectedly similar results'], ans:1, exp:'Illusory correlations arise from availability + representativeness operating together — we "see" relationships that don\'t exist.'},
+  {unit:'unit4', q:'According to research on fluency, which statement would people judge as MORE accurate?', opts:['"Woes unite enemies"','"Adversity fosters alliances"','"Woes unite foes"','"Hardship strengthens bonds"'], ans:2, exp:'Rhyming statements are more fluent (easier to process), and fluency is misattributed to validity. "Woes unite foes" rhymes.'},
+  {unit:'unit4', q:'According to Construal Level Theory, which event will most likely be thought about in ABSTRACT terms?', opts:['Your dentist appointment tomorrow','Paying rent this month','A vacation planned for two years from now','Cooking dinner tonight'], ans:2, exp:'Psychologically distant events (distant in time) are construed abstractly. A vacation 2 years away is distant → abstract construal.'},
+  {unit:'unit4', q:'Pluralistic ignorance is BEST described as:', opts:['Everyone publicly endorses a norm they privately support','Every individual privately rejects a norm but publicly conforms, because each assumes others endorse it','A minority convinces a silent majority to adopt their position','People conforming to group norms only under direct social pressure'], ans:1, exp:'Pluralistic ignorance: everyone conforms to a norm that nobody actually endorses, because each person thinks the others are true believers.'},
+  {unit:'unit4', q:'Jane feels nauseated at every restaurant (low distinctiveness), few others do (low consensus), and she always does (high consistency). Kelley\'s model predicts a:', opts:['Situational attribution: something about restaurants causes nausea','Dispositional attribution: something about Jane causes her nausea','No attribution can be made without more information','Attribution to the food specifically'], ans:1, exp:'Low consensus + low distinctiveness + high consistency = dispositional attribution. The behavior is unique to Jane and occurs everywhere.'},
+  {unit:'unit4', q:'The discounting principle states that:', opts:['People underweight information inconsistent with their expectations','When multiple plausible causes exist, confidence in any single cause is reduced','Situational information is always discounted in favor of dispositional information','People discount others\' abilities when assessing their own competence'], ans:1, exp:'Discounting: multiple sufficient causes weaken any single causal inference.'},
+  {unit:'unit4', q:'Why do silver medalists often seem LESS happy than bronze medalists?', opts:['Silver medalists work harder and are more exhausted','Silver medalists more easily imagine winning gold ("if only"), triggering counterfactual thinking and emotional amplification','Bronze medalists have lower expectations','Silver medalists face larger crowds, creating more pressure'], ans:1, exp:'Counterfactual thinking: the closer the near-miss to a better outcome, the more easily the alternative can be imagined, and the stronger the emotional reaction.'},
+  {unit:'unit4', q:'The Fundamental Attribution Error (FAE) refers to the tendency to:', opts:['Attribute one\'s own failures to external factors','Overestimate the role of dispositions and underestimate the role of situations when explaining OTHERS\' behavior','Underestimate one\'s own personality when explaining behavior','Assume others share one\'s own opinions'], ans:1, exp:'The FAE: when observing others\' behavior, we over-attribute it to personality rather than circumstances.'},
+  {unit:'unit4', q:'In Ross et al. (1977) quiz game study, participants rated QUESTIONERS as more knowledgeable than CONTESTANTS, even though roles were randomly assigned. This demonstrates:', opts:['The self-serving attributional bias','The actor-observer bias','The fundamental attribution error — ignoring the situational advantage of the questioner role','Self-handicapping in competitive contexts'], ans:2, exp:'Questioners had an enormous situational advantage, but observers attributed the knowledge display to dispositional intelligence — ignoring the situation.'},
+  {unit:'unit4', q:'Research by Masuda & Nisbett (2001) found that:', opts:['Americans attended more to background context; Japanese focused on focal objects','Japanese participants attended more to context and background; Americans focused on focal objects','There were no meaningful cultural differences in perceptual focus','Japanese participants were better at the task overall'], ans:1, exp:'East Asians attend more holistically to context; Westerners focus on focal objects. This contributes to cultural differences in the FAE.'},
+  {unit:'unit4', q:'Which real-world domain illustrates why attributions MATTER according to the study guide?', opts:['Athletic performance only','The penal system and health — dispositional attributions lead to harsher sentencing; stable internal attributions lead to helplessness in health contexts','Social media engagement','Academic grading systems'], ans:1, exp:'Attribution matters in criminal justice (dispositional → harsher sentences) and health (stable internal → helplessness). Knowing this can drive more just and effective policies.'},
+  {unit:'unit4', q:'A student who gets an A says "I\'m brilliant!" but after an F says "The professor is terrible!" This BEST illustrates:', opts:['The fundamental attribution error','The actor-observer bias','The self-serving attributional bias','Pluralistic ignorance'], ans:2, exp:'Self-serving bias: successes → internal (ability); failures → external (circumstances). Protects self-esteem.'},
+  {unit:'unit4', q:'An optimistic attributional style is characterized by:', opts:['Attributing bad events to internal, stable, global causes','Attributing bad events to external, unstable, specific causes and good events to internal, stable, global causes','Attributing all events equally to internal causes','Refusing to make attributions'], ans:1, exp:'Optimists: setbacks are temporary, specific, external ("this test was unusually hard"); successes are stable, global, internal ("I am capable"). Buffers against depression.'},
+  {unit:'unit4', q:'A teacher believes a new student is very intelligent. She gives him more attention and asks more challenging questions. The student subsequently performs exceptionally well. This is an example of:', opts:['The fundamental attribution error','Self-handicapping','A self-fulfilling prophecy','Pluralistic ignorance'], ans:2, exp:'Self-fulfilling prophecy: the teacher\'s belief triggered behaviors that caused the expected outcome — the expectation created the reality.'},
+  // Additional original questions
+  {unit:'unit1', q:'Social psychology differs from personality psychology primarily in its emphasis on:', opts:['Stable individual differences as the primary cause of behavior','The role of situations and social context in shaping behavior','The biological underpinnings of personality','Cross-cultural differences in trait expression'], ans:1, exp:'Personality psychology emphasizes stable individual traits; social psychology emphasizes how situations shape behavior — even behavior that might seem trait-like.'},
+  {unit:'unit2', q:'The "third variable problem" in correlational research refers to:', opts:['Using three variables when only two are necessary','An unmeasured variable that causally influences both measured variables, creating a spurious correlation','A confound introduced by using three experimental conditions','The tendency for correlations to be unstable across three time points'], ans:1, exp:'In a correlation between A and B, an unmeasured variable C might be causing both — making their correlation spurious.'},
+  {unit:'unit2', q:'"Self-selection" in research is most problematic because it:', opts:['Makes it hard to recruit participants','Means participants chose their own level of the IV, so unmeasured traits may explain the relationship','Reduces the statistical power of the study','Prevents the use of self-report measures'], ans:1, exp:'When participants self-select, groups may differ systematically in unmeasured ways — creating confounds.'},
+  {unit:'unit2', q:'External validity refers to:', opts:['How well an experiment rules out alternative explanations','The degree to which findings generalize to real-world settings and people beyond the study sample','Whether a measure produces consistent results','Whether a measure predicts what it is supposed to predict'], ans:1, exp:'External validity is about generalizability. Highly controlled lab studies may sacrifice external validity.'},
+  {unit:'unit2', q:'Statistical significance (p < .05) tells us:', opts:['The effect is large and practically important','The result was almost certainly not due to chance alone','The study has high internal validity','The finding will definitely replicate'], ans:1, exp:'A p-value of .05 means only 5% probability of this result by chance. It says nothing about effect size, validity, or replicability.'},
+  {unit:'unit2', q:'A longitudinal study helps address which limitation of cross-sectional correlational research?', opts:['The third variable problem','Reverse causation — by establishing temporal order of variables','Selection bias','Demand characteristics'], ans:1, exp:'Longitudinal research establishes time order, ruling out one direction of causation (reverse causation).'},
+  {unit:'unit3', q:'Which of the following is the most accurate description of trait self-esteem?', opts:['Dynamic, momentary fluctuations in self-evaluation tied to recent events','The global positive or negative evaluation after completing a specific task','An enduring, relatively stable level of self-regard across time','Self-esteem specifically tied to academic performance'], ans:2, exp:'Trait self-esteem is the stable baseline level of self-regard across time, contrasting with momentary state self-esteem.'},
+  {unit:'unit3', q:'Patricia considers herself a student, musician, athlete, daughter, and friend — all non-overlapping. According to self-complexity theory, which outcome is most likely after she fails an exam?', opts:['She will experience severe depression because the failure affects all her self-aspects','She will experience mild, contained distress because she has many other self-aspects to draw upon','She will immediately abandon her student self-aspect','She will enhance performance in all other domains to compensate'], ans:1, exp:'High self-complexity buffers against emotional extremity — a failure in one domain doesn\'t spread to all others.'},
+  {unit:'unit3', q:'A friend from an interdependent culture is most likely to answer "Who Am I?" with:', opts:['"I am ambitious"','"I am my mother\'s daughter" or "I am careful with my professors"','Personal achievements and unique attributes','Goals and future aspirations'], ans:1, exp:'Interdependent cultures define the self in terms of relationships, roles, and context-specific attributes, not abstract traits.'},
+  {unit:'unit3', q:'According to the contingencies of self-worth model, a student whose self-esteem is HIGHLY contingent on academics will:', opts:['Show equal fluctuations in academic and non-academic domains','Experience larger self-esteem swings after academic successes and failures','Be immune to self-esteem fluctuations because they\'re so invested','Experience more fluctuations in social than academic domains'], ans:1, exp:'Domains you value most produce the largest self-esteem swings after successes and failures.'},
+  {unit:'unit3', q:'Maria has moderately low self-esteem. Research on self-verification predicts that she will:', opts:['Seek partners and feedback that confirm her negative self-view','Surround herself with people who think very highly of her','Regularly use self-affirmations to boost confidence','Avoid any social comparisons to protect herself'], ans:0, exp:'Self-verification is the drive to confirm existing self-views — even negative ones — because it provides stability.'},
+  {unit:'unit4', q:'Priming refers to:', opts:['The tendency to judge recent events more harshly','Exposure to a stimulus that activates a related concept, making it more accessible for subsequent judgments','The process of forming an initial impression','The tendency to seek information that confirms existing beliefs'], ans:1, exp:'Priming activates a schema so it becomes more accessible and applied to subsequent stimuli — often without awareness.'},
+  {unit:'unit4', q:'The availability heuristic can lead to biased judgments because:', opts:['People often misremember facts they learned long ago','Events that are memorable or frequently reported in the media seem more common than they are','People tend to underestimate risks they have personally experienced','Rare events are always more vivid and thus judged as less probable'], ans:1, exp:'The availability heuristic equates ease of retrieval with frequency — dramatic events are overestimated, mundane ones underestimated.'},
+  {unit:'unit4', q:'A student reads only textbook sections that confirm their intuitive understanding. This BEST illustrates:', opts:['The primacy effect','The representativeness heuristic','The confirmation bias','The planning fallacy'], ans:2, exp:'Confirmation bias: preferentially seeking and processing information that confirms existing beliefs.'},
+  {unit:'unit4', q:'Which BEST illustrates the planning fallacy?', opts:['A student estimates study time accurately from past experience','A student consistently underestimates how long essays take, focusing on abstract goals rather than concrete steps','A student overestimates how long an exam will take','A student accurately predicts a project will take 3 weeks'], ans:1, exp:'The planning fallacy is the systematic underestimation of task time, driven by abstract, optimistic future construals.'},
+  {unit:'unit4', q:'Spin framing refers to:', opts:['Deliberately misleading people with false information','Using particular language to shape how an issue is perceived, without changing factual content','The tendency to interpret information in self-serving ways','The primacy effect applied to political campaigns'], ans:1, exp:'Spin framing changes perception through word choice — "pro-life" vs. "anti-abortion," "death tax" vs. "inheritance tax."'},
+  {unit:'unit4', q:'Why do schemas sometimes lead us astray?', opts:['They prevent learning new information','They cause us to ignore all incoming stimuli','They can lead us to misinterpret ambiguous information, distort memories, and see patterns that don\'t exist','They are always accurate representations of reality'], ans:2, exp:'Schemas cause us to fill in gaps with assumptions, remember schema-consistent information better, and misinterpret ambiguous stimuli.'},
+  {unit:'unit4', q:'The anchoring and adjustment heuristic describes the tendency to:', opts:['Form judgments based on the most available information','Start from an initial value and adjust insufficiently from it','Judge events by how representative they are of a category','Process information more carefully when it is disfluent'], ans:1, exp:'We start with an initial estimate and adjust — but not enough — leaving estimates biased toward the anchor.'},
+  {unit:'unit4', q:'Disfluency (difficulty processing information) tends to:', opts:['Cause people to judge information as more accurate','Trigger more careful, analytical thinking because it signals something unusual','Lead to automatic, schema-driven judgments','Have no effect on judgment quality'], ans:1, exp:'Disfluency signals "pay attention" — it breaks automatic processing and induces deliberate, analytical thinking.'},
+  {unit:'unit4', q:'Growth mindset (Dweck) refers to the belief that:', opts:['Ability is fixed and cannot change substantially with effort','Intelligence and abilities can be developed through dedication and learning','People are naturally either talented or not','Self-esteem is more important than achievement'], ans:1, exp:'A growth mindset holds that abilities are malleable and grow with effort — contrasting with a fixed mindset.'},
+];
+
+// ═══════════════════ QUIZ LOGIC ═══════════════════
+let quizQuestions = [];
+let quizScore = 0;
+let quizAnswered = 0;
+
+function buildQuiz() {
+  const filter = document.getElementById('quiz-filter').value;
+  quizQuestions = filter === 'all' ? shuffleArr([...allQuestions]) : shuffleArr(allQuestions.filter(q => q.unit === filter));
+  quizScore = 0; quizAnswered = 0;
+  updateScoreBadge();
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const unitNames = {unit1:'Unit 1', unit2:'Unit 2', unit3:'Unit 3', unit4:'Unit 4'};
+  quizQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.id = `q-${i}`;
+    const optHTML = q.opts.map((opt, j) => `
+      <div class="option" id="opt-${i}-${j}" onclick="selectAnswer(${i}, ${j}, ${q.ans})">
+        <span class="option-label">${String.fromCharCode(65+j)}.</span>
+        <span>${opt}</span>
+      </div>`).join('');
+    div.innerHTML = `
+      <div class="q-number">Question ${i+1} of ${quizQuestions.length}</div>
+      <div class="q-unit-tag">${unitNames[q.unit] || q.unit}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optHTML}</div>
+      <div class="explanation" id="exp-${i}"><strong>✅ Explanation:</strong> ${q.exp}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectAnswer(qIdx, optIdx, correctIdx) {
+  document.querySelectorAll(`#q-${qIdx} .option`).forEach(o => o.classList.add('disabled'));
+  document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add(optIdx === correctIdx ? 'correct' : 'wrong');
+  if (optIdx !== correctIdx) document.getElementById(`opt-${qIdx}-${correctIdx}`).classList.add('correct');
+  if (optIdx === correctIdx) quizScore++;
+  document.getElementById(`exp-${qIdx}`).classList.add('show');
+  quizAnswered++;
+  updateScoreBadge();
+}
+
+function updateScoreBadge() {
+  document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore} / ${quizAnswered}`;
+}
+
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+</script>
+</body>
+</html>
